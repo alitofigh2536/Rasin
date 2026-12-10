@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183b35"><title>مدیریت تولید کارگاه - نسخه ۴.۰ - صدور و آرشیو پکینگ لیست</title>
+<style>
+:root{--bg:#e9eaec;--card:#fff;--ink:#292d32;--muted:#666d75;--brand:#343a40;--line:#d4d7da;--accent:#fff0bd;--danger:#a83232;--yellow:#f6c629}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Vazirmatn",Arial,sans-serif;font-size:14px}header{background:var(--brand);color:white;border-bottom:5px solid var(--yellow);padding:20px 16px 16px}header h1{font-size:20px;margin:0 0 6px}header p{margin:0;color:#d4e4df;font-size:12px}.wrap{max-width:900px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 13px;border-radius:11px;font-weight:bold}.tabs button.active{background:var(--yellow);color:#292d32;border-color:var(--yellow)}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #183b3508}.card h2{font-size:16px;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted);font-weight:bold}input,select{width:100%;border:1px solid #cbd8d2;border-radius:10px;padding:11px;background:white;color:var(--ink);font:inherit;min-height:42px}input:focus,select:focus{outline:2px solid #9bc9b8;border-color:#57917c}.btn{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:bold;background:var(--yellow);color:#292d32;cursor:pointer}.btn.secondary{background:#e3e5e7;color:#343a40}.btn.danger{background:#fae9e9;color:var(--danger)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f5f5f5;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:19px;margin-top:6px;direction:ltr;text-align:right}.stat span{font-size:11px;color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px 8px;font-size:12px;white-space:nowrap}th{color:var(--muted);background:#f7faf8}.empty{color:var(--muted);text-align:center;padding:24px}.small{font-size:11px;color:var(--muted);line-height:1.8}.stage-check{width:22px;height:22px;min-height:22px;vertical-align:middle;accent-color:#31594c;cursor:pointer}.stage-check-cell{text-align:center!important}.stage-checklist table{min-width:720px}.tag{display:inline-block;background:var(--accent);color:#5c4700;border-radius:20px;padding:4px 8px;font-size:11px}.notice{background:#fff7dc;border:1px solid #f0dfae;padding:11px;border-radius:10px;font-size:12px;line-height:1.8;margin-bottom:12px}.hidden{display:none!important}.record-title{font-weight:bold}.foot{padding:10px;text-align:center;color:var(--muted);font-size:11px}
+.part-combo{position:relative;z-index:5}.part-combo-control{display:flex;direction:rtl}.part-combo-control input{border-radius:10px 0 0 10px;min-width:0}.part-combo-toggle{width:46px;flex:0 0 46px;border:1px solid #cbd8d2;border-right:0;border-radius:0 10px 10px 0;background:#f5f8f6;color:#31594c;font-size:20px;cursor:pointer;transition:background .15s,color .15s}.part-combo-toggle:hover,.part-combo-toggle[aria-expanded="true"]{background:#e4f0ea;color:#183b35}.part-combo:focus-within .part-combo-control input,.part-combo:focus-within .part-combo-toggle{border-color:#57917c}.part-combo-menu{position:absolute;top:calc(100% + 5px);right:0;left:0;background:#fff;border:1px solid #cbd8d2;border-radius:12px;box-shadow:0 10px 28px #183b3526;overflow:hidden;z-index:30}.part-combo-options{max-height:260px;overflow-y:auto;padding:5px;overscroll-behavior:contain}.part-combo-option{display:flex;width:100%;align-items:center;justify-content:flex-start;gap:10px;border:0;border-radius:8px;background:#fff;padding:10px;text-align:right;font:inherit;color:var(--ink);cursor:pointer}.part-combo-option-text{flex:1;min-width:0}.part-combo-check{width:18px;height:18px;min-height:18px;accent-color:#57917c;pointer-events:none}.part-combo-mark{font-weight:bold;color:#28634e;min-width:16px}.part-combo-option:hover,.part-combo-option.active{background:#edf5f0}.part-combo-option.selected{box-shadow:inset -3px 0 #57917c}.part-combo-code{font-weight:bold;direction:ltr;text-align:left;unicode-bidi:plaintext}.part-combo-meta{display:block;color:var(--muted);font-size:11px;margin-top:3px}.part-combo-empty{padding:14px;color:var(--muted);font-size:12px;text-align:center}
+
+.dashboard-project{max-width:520px;margin-bottom:20px}.dashboard-layout{display:grid;grid-template-columns:minmax(210px,300px) minmax(260px,1fr);gap:22px;align-items:center}.progress-gauge{width:min(100%,270px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:auto;position:relative;isolation:isolate}.progress-gauge:before{content:"";position:absolute;inset:17%;border-radius:50%;background:var(--card);z-index:-1;box-shadow:0 0 0 1px #e8ebea}.gauge-center{text-align:center}.gauge-value{font-size:34px;font-weight:bold;color:#243b34;direction:ltr;line-height:1.3}.gauge-caption{font-size:12px;color:var(--muted)}.dashboard-project-name{font-size:13px;font-weight:bold;text-align:center;margin-top:10px}.weight-legend{display:grid;gap:9px}.weight-row{display:grid;grid-template-columns:12px minmax(110px,1fr) auto;gap:9px;align-items:center;border-bottom:1px solid #edf0ee;padding:7px 2px}.weight-swatch{width:12px;height:12px;border-radius:4px}.weight-label{font-size:12px;font-weight:bold}.weight-detail{font-size:11px;color:var(--muted);text-align:left;direction:rtl;white-space:nowrap}.weight-note{margin:13px 0 0}..dashboard-part-progress{min-width:900px}.dashboard-part-progress td,.dashboard-part-progress th{white-space:nowrap}.dashboard-part-progress .part-total{font-weight:bold;color:#183b35}@media(max-width:620px){.dashboard-layout{grid-template-columns:1fr;gap:16px}.progress-gauge{width:min(68vw,250px)}.weight-row{grid-template-columns:12px minmax(85px,1fr) auto}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+
+@media print{
+  @page{size:landscape;margin:10mm}
+  body *{visibility:hidden!important}
+  #shopfloorPrintArea,#shopfloorPrintArea *{visibility:visible!important}
+  #shopfloorPrintArea{position:absolute;inset:0 auto auto 0;width:100%;padding:0;margin:0;background:#fff;color:#000}
+  #shopfloorPrintArea .tablewrap{overflow:visible!important}
+  #shopfloorPrintArea table{width:100%;min-width:0!important;border-collapse:collapse;border:1px solid #000}
+  #shopfloorPrintArea th,#shopfloorPrintArea td{white-space:normal!important;font-size:9pt;padding:5px 4px;color:#000;border:1px solid #000}
+  #shopfloorPrintArea th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:bold}
+  #shopfloorPrintArea .delete-record-control,.shopfloor-print-actions{display:none!important;visibility:hidden!important}
+  #shopfloorPrintArea .card{box-shadow:none;border:0}
+  #shopfloorPrintArea .tag,#shopfloorPrintArea .small{font-size:8pt}
+  #shopfloorPrintArea h2{font-size:14pt;margin:0 0 10px;color:#000}
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzE4M2IzNSIvPjxwYXRoIGQ9Ik05NiAxNzAgMjU2IDgybDE2MCA4OHYxNzJsLTE2MCA4OC0xNjAtODh6IiBmaWxsPSIjZjZjNjI5Ii8+PHBhdGggZD0ibTk2IDE3MCAxNjAgODkgMTYwLTg5TTI1NiAyNTl2MTcxIiBmaWxsPSJub25lIiBzdHJva2U9IiMxODNiMzUiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTYwIDIwNHYxMDRsOTYgNTQgOTYtNTRWMjA0bC05NiA1M3oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzE4M2IzNSIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMTEgMjY3aDkwTTIxMSAyOTFoNjAiIHN0cm9rZT0iIzE4M2IzNSIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzE4M2IzNSIvPjxwYXRoIGQ9Ik05NiAxNzAgMjU2IDgybDE2MCA4OHYxNzJsLTE2MCA4OC0xNjAtODh6IiBmaWxsPSIjZjZjNjI5Ii8+PHBhdGggZD0ibTk2IDE3MCAxNjAgODkgMTYwLTg5TTI1NiAyNTl2MTcxIiBmaWxsPSJub25lIiBzdHJva2U9IiMxODNiMzUiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTYwIDIwNHYxMDRsOTYgNTQgOTYtNTRWMjA0bC05NiA1M3oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzE4M2IzNSIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMTEgMjY3aDkwTTIxMSAyOTFoNjAiIHN0cm9rZT0iIzE4M2IzNSIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoi2YXYr9uM2LHbjNiqINiq2YjZhNuM2K8g2qnYp9ix2q/Yp9mHIiwic2hvcnRfbmFtZSI6ItmF2K/bjNix24zYqiDYqtmI2YTbjNivIiwiZGVzY3JpcHRpb24iOiLZhdiv24zYsduM2Kog2KrZiNmE24zYr9iMINm+2qnbjNmG2q8g2YTbjNiz2Kog2Ygg2q/Ystin2LHYtOKAjNmH2KciLCJzdGFydF91cmwiOiIuL2luZGV4Lmh0bWwiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZTllYWVjIiwidGhlbWVfY29sb3IiOiIjMTgzYjM1IiwibGFuZyI6ImZhIiwiZGlyIjoicnRsIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0ExTVRJZ05URXlJajQ4Y21WamRDQjNhV1IwYUQwaU5URXlJaUJvWldsbmFIUTlJalV4TWlJZ2NuZzlJakV4TWlJZ1ptbHNiRDBpSXpFNE0ySXpOU0l2UGp4d1lYUm9JR1E5SWswNU5pQXhOekFnTWpVMklEZ3liREUyTUNBNE9IWXhOekpzTFRFMk1DQTRPQzB4TmpBdE9EaDZJaUJtYVd4c1BTSWpaalpqTmpJNUlpOCtQSEJoZEdnZ1pEMGliVGsySURFM01DQXhOakFnT0RrZ01UWXdMVGc1VFRJMU5pQXlOVGwyTVRjeElpQm1hV3hzUFNKdWIyNWxJaUJ6ZEhKdmEyVTlJaU14T0ROaU16VWlJSE4wY205clpTMTNhV1IwYUQwaU1qSWlJSE4wY205clpTMXNhVzVsYW05cGJqMGljbTkxYm1RaUx6NDhjR0YwYUNCa1BTSk5NVFl3SURJd05IWXhNRFJzT1RZZ05UUWdPVFl0TlRSV01qQTBiQzA1TmlBMU0zb2lJR1pwYkd3OUlpTm1abVlpSUhOMGNtOXJaVDBpSXpFNE0ySXpOU0lnYzNSeWIydGxMWGRwWkhSb1BTSXhOQ0lnYzNSeWIydGxMV3hwYm1WcWIybHVQU0p5YjNWdVpDSXZQanh3WVhSb0lHUTlJazB5TVRFZ01qWTNhRGt3VFRJeE1TQXlPVEZvTmpBaUlITjBjbTlyWlQwaUl6RTRNMkl6TlNJZ2MzUnliMnRsTFhkcFpIUm9QU0l4TXlJZ2MzUnliMnRsTFd4cGJtVmpZWEE5SW5KdmRXNWtJaTgrUEM5emRtYysiLCJzaXplcyI6ImFueSIsInR5cGUiOiJpbWFnZS9zdmcreG1sIiwicHVycG9zZSI6ImFueSBtYXNrYWJsZSJ9XX0=">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<header><h1>مدیریت تولید کارگاه</h1><p>نسخه ۴.۰ - صدور و آرشیو پکینگ لیست · ثبت مرحله‌ای با تکمیل خودکار فقط مراحل قبلی · تاریخ شمسی</p><div style="max-width:900px;margin:10px auto;padding:10px 14px;background:#fff8df;border:1px solid #e7d18a;border-radius:10px;color:#333;font-size:13px">📲 <b>نصب روی اندروید:</b> این فایل را روی یک سایت HTTPS باز کنید، سپس از منوی Chrome گزینهٔ «افزودن به صفحهٔ اصلی» یا «نصب برنامه» را بزنید. برای کارکردن ورود و خروج اکسل، اتصال اینترنت لازم است.</div></header>
+<div class="wrap">
+<div class="notice">اطلاعات این نسخه فقط روی همین گوشی و در حافظه مرورگر ذخیره می‌شود. از بخش «پشتیبان‌گیری» مرتباً نسخه پشتیبان بگیرید.</div>
+<nav class="tabs">
+    <button class="active" data-tab="dashboard">داشبورد</button>
+    <button data-tab="shopfloor">سالن تولید</button>
+    <button data-tab="entry">ثبت تولید</button>
+    <button data-tab="projects">پروژه‌ها و قطعات</button>
+    <button data-tab="reports">گزارش‌ها</button>
+    <button data-tab="packing">پکینگ و آرشیو</button>
+    <button data-tab="backup">پشتیبان‌گیری</button>
+  </nav>
+<section id="shopfloor" class="panel">
+<div class="card"><h2>سالن تولید · وضعیت قطعات</h2><div class="grid"><div class="field"><label>انتخاب پروژه</label><select id="sfProject"></select></div><div class="field"><label>جستجوی کد قطعه</label><input id="sfSearch" placeholder="کد قطعه را وارد کن"></div></div><p class="small">در این صفحه کد، نوع، وزن واحد و تعداد کل هر قطعه را می‌بینی. پیشرفت هر مرحله جداگانه محاسبه می‌شود. حذف ثبت فقط همان رکورد و رکوردهای مراحل بعدی همان قطعه و پروژه را هدف می‌گیرد؛ سایر سوابق حفظ می‌شوند.</p></div>
+<div class="card"><h2>ثبت پیشرفت مرحله‌ای</h2><form id="sfForm"><div class="grid"><div class="field"><label>کد قطعه</label><select id="sfPart" required></select></div><div class="field"><label>مرحله تولید</label><select id="sfStage"><option>برشکاری</option><option>کونیک</option><option>مونتاژ</option><option>جوش طولی</option><option>تکمیل</option><option>جوش تکمیل</option><option>تمیزکاری و رنگ</option><option>تحویل به ناظر</option><option>ارسال</option></select></div><div class="field"><label>تعداد تکمیل‌شده در این نوبت</label><input id="sfQty" type="number" min="1" step="1" value="1" required></div><div class="field"><label>تاریخ اتمام این بخش (شمسی)</label><input id="sfDate" placeholder="۱۴۰۵/۰۹/۱۷" required></div></div><div class="actions"><button class="btn" type="submit">ثبت پیشرفت</button></div></form><p class="small">برای مثال اگر ۱۰ ستون داری، می‌توانی امروز ۶ عدد مونتاژ و فردا ۴ عدد دیگر را ثبت کنی. با ثبت یک مرحله، فقط کسری مراحل قبل از آن تا همان تعداد خودکار تکمیل می‌شود؛ مراحل بعدی هرگز خودکار تکمیل نمی‌شوند. تعداد دستی و خودکار جداگانه نمایش داده می‌شوند.</p></div>
+<div class="card shopfloor-list-card"><div class="actions shopfloor-print-actions"><button type="button" class="btn" id="printShopfloor" onclick="printShopfloorList()">چاپ فهرست سالن تولید</button></div><div id="shopfloorPrintArea"><h2>فهرست قطعات و پیشرفت مراحل</h2><div id="shopfloorTable"></div></div></div>
+</section>
+<section id="dashboard" class="panel active">
+<div class="card dashboard-card"><h2>پیشرفت وزنی پروژه</h2><div class="field dashboard-project"><label for="dashboardProject">پروژه</label><select id="dashboardProject" aria-label="پروژه"><option value="">انتخاب پروژه</option></select></div><div id="dashboardContent"><div class="empty">برای مشاهدهٔ پیشرفت، پروژه را انتخاب کنید.</div></div></div>
+<div class="actions"><button id="dashboardContinue" class="btn" type="button">ادامه</button></div>
+<div id="dashboardPartsPanel" class="card hidden" hidden aria-live="polite"><h2 id="dashboardPartsHeading">فهرست قطعات و پیشرفت</h2><div id="dashboardPartsContent"></div></div>
+</section>
+<section id="entry" class="panel">
+<div class="card"><h2>ثبت مرحله تولید</h2><form id="entryForm"><div class="grid">
+<div class="field"><label>نام پروژه</label><select id="eProject" required></select></div>
+<div class="field"><label for="ePart">کد قطعه (جست‌وجو یا انتخاب از فهرست)</label><div class="part-combo" id="ePartCombo"><div class="part-combo-control"><input id="ePart" type="text" required autocomplete="off" placeholder="کد قطعه را تایپ کنید" role="combobox" aria-autocomplete="list" aria-controls="ePartOptions" aria-expanded="false"><button class="part-combo-toggle" id="ePartToggle" type="button" aria-label="نمایش همه قطعات" aria-haspopup="listbox" aria-expanded="false"><span aria-hidden="true">▾</span></button></div><div class="part-combo-menu hidden" id="ePartMenu"><div class="part-combo-options" id="ePartOptions" role="listbox" aria-label="قطعات پروژه"></div><div class="part-combo-empty hidden" id="ePartEmpty">قطعه‌ای با این کد پیدا نشد.</div></div></div></div>
+<div class="field"><label>نوع قطعه</label><input id="eType" readonly></div>
+<div class="field"><label>شرح قطعه</label><input id="eDesc" readonly placeholder="شرح قطعه"></div>
+<div class="field"><label>مرحله تولید</label><select id="eStage"><option>برشکاری</option><option>کونیک</option><option>مونتاژ</option><option>جوش طولی</option><option>تکمیل</option><option>جوش تکمیل</option><option>تمیزکاری و رنگ</option><option>تحویل به ناظر</option><option>ارسال</option></select></div>
+<div class="field"><label>وزن هر قطعه (کیلوگرم)</label><input id="eUnit" type="number" min="0" step="0.001" required></div>
+<div class="field"><label>تعداد این مرحله</label><input id="eQty" type="number" min="1" step="1" value="1" required></div>
+<div class="field"><label>وزن کل (محاسبه خودکار - کیلوگرم)</label><input id="eTotal" readonly></div>
+<div class="field"><label>تاریخ شمسی</label><input id="eDate" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۷" required></div>
+<div class="field full"><label>توضیحات (اختیاری)</label><input id="eNote" placeholder="مثلاً شیفت صبح یا توضیح کار"></div>
+</div><div class="actions"><button class="btn" type="submit">ذخیره ثبت تولید</button><button class="btn secondary" type="reset">پاک کردن فرم</button></div></form><p class="small">هر بار عبور قطعه از یک مرحله، یک رکورد مستقل ثبت می‌شود. وزن کل هر رکورد برابر وزن واحد × تعداد همان مرحله است.</p></div>
+<div class="card"><h2>چک‌لیست مراحل قطعه انتخاب‌شده</h2><p class="small">با انتخاب قطعه، مراحل ثبت‌شده تیک می‌خورند. تیک‌زدن مرحلهٔ جدید با تعداد و تاریخ فعلی فرم ثبت می‌کند و مراحل قبلیِ ناقص را طبق قواعد تکمیل خودکار تکمیل می‌کند. برداشتن تیک، ثبت‌های آن مرحله و مراحل بعدی را پس از تأیید حذف می‌کند.</p><div id="entryStageChecklist"></div></div>
+</section>
+<section id="projects" class="panel">
+<div class="card"><h2>تعریف پروژه</h2><form id="projectForm"><div class="grid"><div class="field"><label>نام پروژه</label><input id="pName" required placeholder="مثلاً سوله کارخانه الف"></div><div class="field"><label>کد / شناسه پروژه (اختیاری)</label><input id="pCode" placeholder="P-001"></div><div class="field full"><label>آدرس پروژه</label><input id="pAddress" placeholder="آدرس پیش‌فرض پکینگ‌های این پروژه"></div><div class="field"><label>تلفن گیرنده</label><input id="pReceiverPhone" type="tel" placeholder="شماره تماس گیرنده پروژه"></div></div><div class="actions"><button class="btn">ذخیره / به‌روزرسانی پروژه</button></div></form></div>
+<div class="card"><h2>تعریف قطعه برای پروژه</h2><form id="partForm"><div class="grid"><div class="field"><label>پروژه</label><select id="aProject" required></select></div><div class="field"><label>کد قطعه</label><input id="aCode" required placeholder="C-101"></div><div class="field"><label>نوع قطعه</label><select id="aType"><option>ستون</option><option>تیر</option><option>سایر</option></select></div><div class="field"><label>وزن هر قطعه (کیلوگرم)</label><input id="aWeight" type="number" min="0" step="0.001" required></div><div class="field"><label>تعداد کل قطعه در پروژه</label><input id="aQty" type="number" min="1" step="1" required placeholder="مثلاً ۱۰"></div><div class="field full"><label>شرح قطعه (اختیاری)</label><input id="aDesc" placeholder="مثلاً ستون محور A"></div></div><div class="actions"><button class="btn">ذخیره قطعه</button></div></form></div>
+<div class="card"><h2>قطعات تعریف‌شده</h2><div id="partsTable"></div></div>
+<div class="card"><h2>ورود اطلاعات از اکسل</h2>
+<p class="small">از همین بخش پروژه‌ها و قطعات می‌توانی اطلاعات پروژه، قطعات و سوابق تولید را از فایل اکسل وارد کنی.  برگه «فهرست قطعات» مشخصات پایه و برگه «ثبت تولید» ثبت‌های مرحله‌ای را نگه می‌دارد. برنامه برگه «فهرست قطعات» و «ثبت تولید» را می‌خواند، پروژه‌ها و قطعات را در صورت نبودن ایجاد می‌کند و سوابق هر مرحله را وارد می‌کند. ستون «تعداد کل قطعه» نیز در صورت وجود، تعداد برنامه‌ریزی‌شده را ثبت می‌کند.</p>
+<div class="notice">قبل از ورود، یک فایل پشتیبان بگیر. اطلاعات واردشده به اطلاعات فعلی اضافه می‌شود و اطلاعات قبلی پاک نمی‌شود. برای هر قطعه در هر مرحله، یک ردیف جداگانه در اکسل وارد کن.</div>
+<div class="field"><label>انتخاب فایل اکسل یا CSV خروجی از Excel</label><input id="excelFile" type="file" accept=".xlsx,.xls,.csv" /></div>
+<div class="actions"><button class="btn" id="importBtn" type="button">بررسی و وارد کردن اطلاعات</button></div>
+<div id="importStatus" class="small" aria-live="polite"></div>
+<p class="small">نکته: برای خواندن مستقیم فایل XLSX، هنگام باز بودن برنامه اتصال اینترنت لازم است تا ماژول خواندن Excel بارگذاری شود. اگر اینترنت نداری، در Excel برگه «ثبت تولید» را با فرمت CSV UTF-8 ذخیره و همان فایل CSV را انتخاب کن.</p>
+</div>
+</section>
+<section id="packing" class="panel"><div class="card"><h2>صدور پکینگ لیست</h2><form id="packingForm"><input type="hidden" id="pkId"><div class="grid"><div class="field"><label>شماره پکینگ</label><input id="pkNo" placeholder="خالی بماند تا خودکار ساخته شود"></div><div class="field"><label>پروژه</label><select id="pkProject"></select></div><div class="field"><label>نام پروژه</label><input id="pkProjectName"></div><div class="field"><label>آدرس پروژه</label><input id="pkAddress"></div><div class="field"><label>نام راننده</label><input id="pkDriver"></div><div class="field"><label>نوع وسیله</label><input id="pkVehicle" list="vehicleOptions"><datalist id="vehicleOptions"><option>کامیون</option><option>تریلی</option><option>خاور</option><option>وانت نیسان</option><option>وانت پراید</option><option>وانت پیکان</option><option>سواری</option></datalist></div><div class="field"><label>تاریخ شمسی</label><input id="pkDate"></div><div class="field"><label>شماره پلاک</label><input id="pkPlate"></div><div class="field"><label>تلفن راننده</label><input id="pkDriverPhone"></div><div class="field"><label>تلفن گیرنده</label><input id="pkReceiverPhone"></div><div class="field"><label>شماره رلیز نوت</label><input id="pkRelease"></div></div><hr><h2>اقلام پکینگ</h2><div class="grid"><div class="field"><label>کد قطعه (جستجو/ورود دستی)</label><input id="pkCode" list="partOptions"><datalist id="partOptions"></datalist></div><div class="field"><label>نام / شرح قطعه</label><input id="pkDesc"></div><div class="field"><label>وزن واحد (کیلوگرم)</label><input id="pkUnit" type="number" min="0" step="0.001"></div><div class="field"><label>تعداد</label><input id="pkQty" type="number" min="1" step="1" value="1"></div></div><button type="button" class="btn secondary" id="pkAdd">افزودن قلم</button><div id="pkItems"></div><div class="stats"><div class="stat"><span>تعداد کل قطعات</span><b id="pkTotalQty">۰</b></div><div class="stat"><span>وزن کل (کیلوگرم)</span><b id="pkTotalWeight">۰</b></div></div><div class="actions"><button class="btn" type="submit">ثبت و ذخیره پکینگ</button><button class="btn secondary" type="button" id="pkPrint">چاپ پکینگ لیست رسمی</button><button class="btn secondary" type="button" id="pkTemplate">دانلود قالب اکسل پکینگ</button><button class="btn secondary" type="button" id="pkNew">ایجاد پکینگ جدید</button></div></form></div><div class="card"><h2>آرشیو پکینگ‌ها</h2><input id="pkSearch" placeholder="جستجو: شماره پکینگ، راننده، کد قطعه یا تاریخ"><div><input type="file" id="pkFile" accept=".xlsx,.xls" style="margin:10px 0;"><button class="btn secondary" type="button" id="pkImport">واردکردن فایل اکسل</button></div><div id="pkArchive"></div></div></section>
+<section id="reports" class="panel">
+<div class="card"><h2>فیلتر گزارش</h2><div class="grid"><div class="field"><label>پروژه</label><select id="fProject"><option value="">همه پروژه‌ها</option></select></div><div class="field"><label>مرحله</label><select id="fStage"><option value="">همه مراحل</option><option>برشکاری</option><option>کونیک</option><option>مونتاژ</option><option>جوش طولی</option><option>تکمیل</option><option>جوش تکمیل</option><option>تمیزکاری و رنگ</option><option>تحویل به ناظر</option><option>ارسال</option></select></div><div class="field"><label>کد قطعه</label><input id="fCode" placeholder="کد قطعه موردنظر"></div><div class="field"><label>از تاریخ شمسی</label><input id="fFrom" placeholder="۱۴۰۵/۰۹/۰۱"></div><div class="field"><label>تا تاریخ شمسی</label><input id="fTo" placeholder="۱۴۰۵/۰۹/۳۰"></div></div><div class="actions"><button class="btn" id="filterBtn">اعمال فیلتر</button><button class="btn secondary" id="clearFilter">حذف فیلتر</button><button class="btn secondary" id="csvBtn">خروجی Excel (CSV)</button></div></div>
+
+<div class="card"><h2>گزارش ماهیانه</h2><p class="small">خلاصه عملکرد هر ماه بر اساس فیلترهای پروژه، کد قطعه و بازه تاریخ نمایش داده می‌شود؛ فیلتر مرحله روی این گزارش اثر ندارد.</p><div id="monthlyReportTable"></div></div><div class="card"><h2>جمع‌بندی گزارش</h2><div class="stats">
+<div class="stat"><span>تعداد کل مونتاژ</span><b id="rAssemblyQty">۰</b></div>
+<div class="stat"><span>وزن کل مونتاژ (کیلوگرم)</span><b id="rAssemblyWeight">۰</b></div>
+<div class="stat"><span>تعداد کل جوش تکمیل</span><b id="rFinishWeldQty">۰</b></div>
+<div class="stat"><span>وزن کل جوش تکمیل (کیلوگرم)</span><b id="rFinishWeldWeight">۰</b></div>
+<div class="stat"><span>وزن کل تمیزکاری و رنگ (کیلوگرم)</span><b id="rPaintCleanWeight">۰</b></div>
+<div class="stat"><span>تعداد کل ارسال</span><b id="rSendQty">۰</b></div>
+<div class="stat"><span>وزن کل ارسال (کیلوگرم)</span><b id="rSendWeight">۰</b></div>
+</div><p class="small">این هفت عدد بر اساس پروژه و بازه تاریخ محاسبه می‌شوند و مستقل از فیلتر مرحله هستند.</p></div>
+<div class="card"><h2>جزئیات ثبت‌ها</h2><div id="reportTable"></div></div><p class="small">توجه: جمع گزارش مراحل، مجموع عملیات ثبت‌شده در آن مراحل است؛ اگر یک قطعه در چند مرحله ثبت شده باشد، در جمع کل مراحل چندبار شمرده می‌شود. برای جلوگیری از دوباره‌شماری، گزارش را روی یک مرحله مشخص فیلتر کنید.</p>
+</section>
+<section id="backup" class="panel"><div class="card"><h2>پشتیبان‌گیری و بازیابی</h2><p class="small">برای انتقال اطلاعات به گوشی دیگر یا جلوگیری از پاک شدن سوابق، فایل پشتیبان JSON بگیرید.</p><div class="actions"><button class="btn" id="backupBtn">دریافت فایل پشتیبان</button><label class="btn secondary" for="restoreFile" style="cursor:pointer">بازیابی فایل پشتیبان</label><input id="restoreFile" type="file" accept="application/json" class="hidden"></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><button class="btn danger" id="deleteAll">حذف همه اطلاعات</button><p class="small">حذف اطلاعات برگشت‌پذیر نیست؛ قبل از آن پشتیبان بگیرید.</p></div></section>
+<div class="foot">نسخه آزمایشی تک‌گوشی · داده‌ها روی همین دستگاه ذخیره می‌شوند</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+
+const KEY='workshopProduction_v1';let db=load();function load(){try{return JSON.parse(localStorage.getItem(KEY))||{projects:[],parts:[],records:[]}}catch(e){return{projects:[],parts:[],records:[]}}}function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const $=id=>document.getElementById(id);const fa=n=>Number(n||0).toLocaleString('fa-IR',{maximumFractionDigits:3});
+// Gregorian <-> Jalali conversion (Borkowski algorithm)
+function g2j(gy,gm,gd){let gdm=[0,31,59,90,120,151,181,212,243,273,304,334],gy2=gm>2?gy+1:gy;let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+gdm[gm-1];let jy=-1595+33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}let jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30);let jd=1+(days<186?days%31:(days-186)%30);return[jy,jm,jd]}
+function j2g(jy,jm,jd){jy+=1595;let days=-355668+365*jy+Math.floor(jy/33)*8+Math.floor(((jy%33)+3)/4)+jd+(jm<7?(jm-1)*31:((jm-7)*30)+186);let gy=400*Math.floor(days/146097);days%=146097;if(days>36524){gy+=100*Math.floor(--days/36524);days%=36524;if(days>=365)days++}gy+=4*Math.floor(days/1461);days%=1461;if(days>365){gy+=Math.floor((days-1)/365);days=(days-1)%365}let gd=days+1;let sal=[0,31,(gy%4===0&&gy%100!==0)||gy%400===0?29:28,31,30,31,30,31,31,30,31,30,31],gm=1;for(;gm<=12&&gd>sal[gm];gm++)gd-=sal[gm];return[gy,gm,gd]}
+function todayJ(){let d=new Date(),a=g2j(d.getFullYear(),d.getMonth()+1,d.getDate());return a.map(x=>String(x).padStart(2,'0')).join('/')}
+function normDate(s){return String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/-/g,'/').trim()}
+function validJ(s){let m=normDate(s).match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return false;let y=+m[1],mo=+m[2],d=+m[3];return mo>=1&&mo<=12&&d>=1&&d<=(mo<=6?31:mo<=11?30:30)}
+function dateKey(s){return normDate(s).split('/').map(x=>x.padStart(2,'0')).join('')}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function projectName(pid){return db.projects.find(x=>x.id===pid)?.name||'—'}function partFor(pid){return db.parts.filter(x=>x.projectId===pid)}
+
+// Pagination system
+const PAGE_SIZE=20;
+let pages={partsTable:1,shopfloor:1,dashboardParts:1,reportStatus:1,pkArchive:1};
+function paginate(items,pageNum){const start=(pageNum-1)*PAGE_SIZE;return items.slice(start,start+PAGE_SIZE)}
+function paginationControls(currentPage,totalItems,onPageChange){const totalPages=Math.ceil(totalItems/PAGE_SIZE);if(totalPages<=1)return '';return `<div style="display:flex;gap:8px;align-items:center;justify-content:center;padding:12px 0;direction:ltr"><button class="btn secondary" onclick="${onPageChange}(${currentPage-1})" ${currentPage<=1?'disabled':''} style="padding:8px 12px">← صفحه قبل</button><span style="color:var(--muted);font-size:13px">صفحه ${fa(currentPage)} از ${fa(totalPages)} (مجموع ${fa(totalItems)} مورد)</span><button class="btn secondary" onclick="${onPageChange}(${currentPage+1})" ${currentPage>=totalPages?'disabled':''} style="padding:8px 12px">صفحه بعد →</button></div>`}
+function fillSelect(sel,items,placeholder){sel.innerHTML='';if(placeholder){let o=document.createElement('option');o.value='';o.textContent=placeholder;sel.append(o)}items.forEach(x=>{let o=document.createElement('option');o.value=x.id;o.textContent=x.name;sel.append(o)})}
+function render(){fillSelect($('eProject'),db.projects.map(x=>({id:x.id,name:x.name})),db.projects.length?'انتخاب پروژه':'ابتدا پروژه تعریف کنید');fillSelect($('aProject'),db.projects.map(x=>({id:x.id,name:x.name})),'انتخاب پروژه');let fp=$('fProject').value;fillSelect($('fProject'),db.projects.map(x=>({id:x.id,name:x.name})),'همه پروژه‌ها');$('fProject').value=fp;
+updateParts();renderEntryStageChecklist();renderDashboard();renderPartsTable();makeReport();renderShopfloor()}
+
+function renderPartsTable(){if(!db.parts.length){$('partsTable').innerHTML='<div class="empty">هنوز قطعه‌ای تعریف نشده است.</div>';return}const paged=paginate(db.parts,pages.partsTable);$('partsTable').innerHTML=`<div class="tablewrap"><table><thead><tr><th>پروژه</th><th>کد قطعه</th><th>نوع</th><th>وزن واحد</th><th>تعداد کل</th><th>شرح</th></tr></thead><tbody>${paged.map(p=>`<tr><td>${esc(projectName(p.projectId))}</td><td>${esc(p.code)}</td><td>${esc(p.type)}</td><td>${fa(p.unit)}</td><td>${fa(p.plannedQty||0)}</td><td>${esc(p.desc||'—')}</td></tr>`).join('')}</tbody></table></div>${paginationControls(pages.partsTable,db.parts.length,'goToPartsPage')}`}
+
+function goToPartsPage(p){if(p<1||p>Math.ceil(db.parts.length/PAGE_SIZE))return;pages.partsTable=p;renderPartsTable()}
+
+const STAGES=['برشکاری','کونیک','مونتاژ','جوش طولی','تکمیل','جوش تکمیل','تمیزکاری و رنگ','تحویل به ناظر','ارسال'];
+function stageStats(part,stage,source=db.records){
+  const rs=source.filter(r=>r.partId===part.id&&r.stage===stage);
+  const qty=rs.reduce((a,r)=>a+Number(r.qty||0),0);
+  const autoQty=rs.filter(r=>r.auto===true).reduce((a,r)=>a+Number(r.qty||0),0);
+  const manualQty=qty-autoQty;
+  const dates=rs.map(r=>r.date).filter(Boolean).sort((a,b)=>dateKey(a).localeCompare(dateKey(b)));
+  const planned=Number(part.plannedQty||0);
+  return {qty,autoQty,manualQty,planned,last:dates.at(-1)||'',complete:planned>0&&qty>=planned,remaining:Math.max(0,planned-qty),auto:autoQty>0};
+}
+const DASHBOARD_CATEGORIES=[
+  {label:'برشکاری و کونیک',stages:['برشکاری','کونیک'],weight:25,color:'#e4572e'},
+  {label:'مونتاژ',stages:['مونتاژ'],weight:15,color:'#f0a202'},
+  {label:'جوش طولی',stages:['جوش طولی'],weight:45,color:'#2a9d8f'},
+  {label:'تکمیل',stages:['تکمیل'],weight:5,color:'#577590'},
+  {label:'جوش تکمیل',stages:['جوش تکمیل'],weight:5,color:'#7b2cbf'},
+  {label:'تمیزکاری و رنگ',stages:['تمیزکاری و رنگ'],weight:5,color:'#43aa8b'}
+];
+function dashboardStageFraction(parts,stage){
+  let planned=0,done=0;
+  parts.forEach(part=>{
+    const target=Number(part.plannedQty||0);
+    if(!(target>0))return;
+    planned+=target;
+    const actual=db.records.filter(r=>r.partId===part.id&&r.stage===stage)
+      .reduce((sum,r)=>sum+Number(r.qty||0),0);
+    done+=Math.min(target,Math.max(0,actual));
+  });
+  return planned>0?done/planned:0;
+}
+function dashboardCategoryFraction(parts,category){
+  // Since cutting and beveling each have their own recorded stage quantity,
+  // their combined 25% category is the mean of the two project-level rates.
+  return category.stages.reduce((sum,stage)=>sum+dashboardStageFraction(parts,stage),0)/category.stages.length;
+}
+function renderDashboard(){
+  const select=$('dashboardProject'),selected=select.value;
+  fillSelect(select,db.projects.map(project=>({id:project.id,name:project.name})),'انتخاب پروژه');
+  if(db.projects.some(project=>project.id===selected))select.value=selected;
+  const pid=select.value,host=$('dashboardContent');
+  if(!pid){host.innerHTML='<div class="empty">برای مشاهدهٔ پیشرفت، پروژه را انتخاب کنید.</div>';return}
+  const project=db.projects.find(item=>item.id===pid),parts=partFor(pid);
+  const results=DASHBOARD_CATEGORIES.map(category=>({...category,fraction:dashboardCategoryFraction(parts,category)}));
+  const total=results.reduce((sum,item)=>sum+item.weight*item.fraction,0);
+  const gaugePercent=Math.max(0,Math.min(100,total));
+  const gaugeBackground=`conic-gradient(from -90deg, #2a9d8f 0 ${gaugePercent}%, #e5e9e7 ${gaugePercent}% 100%)`;
+  host.innerHTML=`<div class="dashboard-layout"><div><div class="progress-gauge" role="img" aria-label="پیشرفت وزنی ${fa(total)} درصد" style="background:${gaugeBackground}"><div class="gauge-center"><div class="gauge-value">${fa(total)}٪</div><div class="gauge-caption">پیشرفت وزنی کل</div></div></div><div class="dashboard-project-name">${esc(project?.name||'')}</div></div><div><div class="weight-legend">${results.map(item=>{const contribution=item.weight*item.fraction;return `<div class="weight-row"><span class="weight-swatch" style="background:${item.color}"></span><span class="weight-label">${esc(item.label)}<br><small class="small">سهم وزن: ${fa(item.weight)}٪</small></span><span class="weight-detail">${fa(contribution)}٪ از کل · ${fa(item.fraction*100)}٪ مرحله</span></div>`}).join('')}</div></div></div><p class="small weight-note">محاسبه بر اساس مجموع تعداد واقعی ثبت‌شده و تعداد کل برنامه‌ریزی‌شدهٔ قطعات پروژه است؛ هر مرحله حداکثر ۱۰۰٪ محسوب می‌شود. سهم ۲۵٪ برشکاری و کونیک از میانگین درصد تکمیل دو مرحله به‌دست می‌آید.</p>`;
+}
+
+function recordProgress(part,stage,qty,date,note){
+  const stageIndex=STAGES.indexOf(stage);
+  if(stageIndex<0) throw new Error('مرحله انتخاب‌شده در فهرست مراحل تولید وجود ندارد.');
+  if(!Number.isInteger(qty)||qty<=0) throw new Error('تعداد باید عدد صحیح و بیشتر از صفر باشد.');
+  const cleanDate=normDate(date);
+
+  // پاکسازی سوابق خودکار نامعتبرِ باقی‌مانده از نسخه‌های قبلی:
+  // رکورد خودکار فقط می‌تواند برای مرحله‌ای قبل از مرحله مبنا ساخته شود.
+  // هیچ رکورد دستی حذف یا تغییر داده نمی‌شود.
+  db.records=db.records.filter(r=>{
+    if(r.partId!==part.id || r.auto!==true) return true;
+    const rowIndex=STAGES.indexOf(r.stage);
+    const sourceIndex=STAGES.indexOf(r.autoFrom);
+    if(rowIndex<0) return true;
+    // اگر مرحله خودکار هم‌ردیف یا بعد از مرحله‌ای باشد که آن را ایجاد کرده،
+    // از نظر منطق تولید نامعتبر است و حذف می‌شود.
+    if(sourceIndex>=0 && rowIndex>=sourceIndex) return false;
+    // رکورد خودکارِ بدون مبنا که در مرحله بعد از مرحله فعلی قرار دارد
+    // نیز سابقه معیوب قدیمی محسوب می‌شود.
+    if(sourceIndex<0 && rowIndex>stageIndex) return false;
+    return true;
+  });
+
+  const currentBefore=db.records
+    .filter(r=>r.partId===part.id&&r.stage===stage)
+    .reduce((a,r)=>a+Number(r.qty||0),0);
+  const target=currentBefore+qty;
+
+  // فقط مرحله‌ای که کاربر انتخاب کرده با تاریخ واردشده ثبت دستی می‌شود.
+  db.records.push({
+    id:id(),projectId:part.projectId,partId:part.id,stage,qty,
+    unit:Number(part.unit),total:qty*Number(part.unit),date:cleanDate,
+    note:note||'',auto:false,created:Date.now()
+  });
+
+  // مراحل قبل تا تعداد هدف تکمیل می‌شوند؛ مرحله انتخابی دوباره ثبت خودکار نمی‌شود
+  // و تمام مراحل بعدی بدون هیچ تغییری منتظر ثبت تاریخ خودشان می‌مانند.
+  let autoAdded=0;
+  for(let i=0;i<stageIndex;i++){
+    const previousStage=STAGES[i];
+    const done=db.records
+      .filter(r=>r.partId===part.id&&r.stage===previousStage)
+      .reduce((a,r)=>a+Number(r.qty||0),0);
+    const deficit=Math.max(0,target-done);
+    if(deficit>0){
+      db.records.push({
+        id:id(),projectId:part.projectId,partId:part.id,stage:previousStage,
+        qty:deficit,unit:Number(part.unit),total:deficit*Number(part.unit),
+        date:cleanDate,
+        note:'تکمیل خودکار بر اساس ثبت مرحله «'+stage+'»',
+        auto:true,autoFrom:stage,created:Date.now()+i+1
+      });
+      autoAdded++;
+    }
+  }
+  return autoAdded;
+}
+function reportStatusTable(){
+  const projectId=$('fProject').value,from=$('fFrom').value,to=$('fTo').value;
+  const source=db.records.filter(r=>(!projectId||r.projectId===projectId)&&(!from||dateKey(r.date)>=dateKey(from))&&(!to||dateKey(r.date)<=dateKey(to)));
+  const parts=db.parts.filter(p=>!projectId||p.projectId===projectId);
+  if(!parts.length)return '<div class="empty">برای این فیلتر قطعه‌ای وجود ندارد.</div>';
+  const paged=paginate(parts,pages.reportStatus);
+  return '<div class="tablewrap"><table><thead><tr><th>پروژه</th><th>کد قطعه</th><th>نوع</th><th>وزن واحد</th><th>تعداد کل</th>'+STAGES.map(st=>'<th>'+esc(st)+'</th>').join('')+'</tr></thead><tbody>'+paged.map(p=>'<tr><td>'+esc(projectName(p.projectId))+'</td><td><b>'+esc(p.code)+'</b></td><td>'+esc(p.type)+'</td><td>'+fa(p.unit)+'</td><td>'+fa(p.plannedQty||0)+'</td>'+STAGES.map(st=>{let z=stageStats(p,st,source);return '<td><b>'+fa(z.qty)+' / '+fa(z.planned)+'</b><div class="small">'+(z.last?'آخرین تاریخ: '+esc(z.last):'—')+'</div><span class="tag">'+(z.complete?'تکمیل':'باقی: '+fa(z.remaining))+'</span>'+(z.auto?'<div class="small"><b>خودکار: '+fa(z.autoQty)+'</b></div>':'')+(z.manualQty?'<div class="small">دستی: '+fa(z.manualQty)+'</div>':'')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'+paginationControls(pages.reportStatus,parts.length,'goToReportStatusPage');
+}
+function goToReportStatusPage(p){const projectId=$('fProject').value;const parts=db.parts.filter(x=>!projectId||x.projectId===projectId);if(p<1||p>Math.ceil(parts.length/PAGE_SIZE))return;pages.reportStatus=p;makeReport()}
+function printShopfloorList(){window.print()}
+
+function renderShopfloor(){let pid=$('sfProject')?.value||'';let old=$('sfPart')?.value||'';if($('sfProject')){let keep=pid;fillSelect($('sfProject'),db.projects.map(x=>({id:x.id,name:x.name})),db.projects.length?'انتخاب پروژه':'ابتدا پروژه تعریف کنید');if(db.projects.some(x=>x.id===keep))$('sfProject').value=keep;else if(db.projects.length)$('sfProject').value=db.projects[0].id;pid=$('sfProject').value;}
+let ps=partFor(pid);if($('sfPart')){$('sfPart').innerHTML=ps.map(p=>`<option value="${p.id}">${esc(p.code)}${p.desc ? ' · ' + esc(p.desc) : ''} · ${esc(p.type)} · ${fa(p.unit)} kg · تعداد ${fa(p.plannedQty||0)}</option>`).join('');if(!ps.length)$('sfPart').innerHTML='<option value="">برای این پروژه قطعه تعریف نشده</option>';if(ps.some(p=>p.id===old))$('sfPart').value=old;}
+let q=($('sfSearch')?.value||'').trim().toLowerCase();ps=ps.filter(p=>!q||p.code.toLowerCase().includes(q));if(!ps.length){$('shopfloorTable').innerHTML='<div class="empty">قطعه‌ای برای نمایش پیدا نشد.</div>';return}
+const paged=paginate(ps,pages.shopfloor);$('shopfloorTable').innerHTML=`<div class="tablewrap"><table><thead><tr><th>کد قطعه</th><th>شرح</th><th>نوع</th><th>وزن واحد (kg)</th><th>تعداد کل</th>${STAGES.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${paged.map(p=>`<tr><td><b>${esc(p.code)}</b></td><td>${esc(p.desc||'—')}</td><td>${esc(p.type)}</td><td>${fa(p.unit)}</td><td>${fa(p.plannedQty||0)}</td>${STAGES.map(st=>{let z=stageStats(p,st);return `<td><div><b>${fa(z.qty)} / ${fa(z.planned)}</b></div><div class="small">${z.complete?'تکمیل: ':'آخرین ثبت: '}${esc(z.last||'—')}</div><span class="tag">${z.complete?'تکمیل':'باقی: '+fa(z.remaining)}</span>${z.auto?'<div class="small"><b>خودکار: '+fa(z.autoQty)+'</b></div>':''}${z.manualQty?'<div class="small">دستی: '+fa(z.manualQty)+'</div>':''}<button type="button" class="btn secondary delete-record-control" style="margin-top:6px;padding:4px 8px;font-size:12px" onclick="deleteStageRecord('${p.id}','${st}')">حذف ثبت</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>${paginationControls(pages.shopfloor,ps.length,'goToShopfloorPage')}`;
+}
+
+function goToShopfloorPage(p){if(p<1||p>Math.ceil((()=>{let pid=$('sfProject')?.value||'';let ps=partFor(pid);let q=($('sfSearch')?.value||'').trim().toLowerCase();return ps.filter(x=>!q||x.code.toLowerCase().includes(q)).length})()/ PAGE_SIZE))return;pages.shopfloor=p;renderShopfloor()}
+
+
+function deleteStageRecord(partId,stage){
+  const part=db.parts.find(p=>p.id===partId);
+  if(!part)return alert('قطعه پیدا نشد.');
+  // رکوردهای قدیمی ممکن است projectId نداشته باشند؛ در این حالت شناسه پروژه قطعه ملاک است.
+  const belongsToPartProject=r=>r.partId===partId&&(r.projectId==null||r.projectId===part.projectId);
+  const candidates=db.records.filter(r=>belongsToPartProject(r)&&r.stage===stage)
+    .sort((a,b)=>{
+      const ac=Number(a.created)||0,bc=Number(b.created)||0;
+      if(ac&&bc&&ac!==bc)return ac-bc;
+      return dateKey(a.date).localeCompare(dateKey(b.date));
+    });
+  if(!candidates.length)return alert('برای این مرحله ثبتی وجود ندارد.');
+  const menu=candidates.map((r,i)=>`${i+1}) ${r.date||'بدون تاریخ'} | تعداد: ${fa(r.qty)} | ${r.auto?'خودکار':'دستی'} | ${r.note||'بدون توضیح'}`).join('\n');
+  const choice=prompt(`کدام ثبت «${stage}» حذف شود؟\n${menu}\n\nشماره ثبت را وارد کن:`);
+  if(choice===null)return;
+  const index=Number(latinDigits(choice))-1;
+  if(!Number.isInteger(index)||index<0||index>=candidates.length)return alert('شماره ثبت معتبر نیست.');
+  const selected=candidates[index];
+  const selectedStageIndex=STAGES.indexOf(stage);
+  const laterStages=selectedStageIndex<0?[]:STAGES.slice(selectedStageIndex+1)
+    .filter(st=>!(stage==='جوش تکمیل'&&st==='تحویل به ناظر'));
+  const affectedLater=laterStages.map(st=>({stage:st,count:db.records.filter(r=>belongsToPartProject(r)&&r.stage===st).length}))
+    .filter(x=>x.count>0);
+  const laterCount=affectedLater.reduce((sum,x)=>sum+x.count,0);
+  const laterSummary=affectedLater.length
+    ? affectedLater.map(x=>`• ${x.stage}: ${fa(x.count)} رکورد`).join('\n')
+    : 'هیچ رکوردی از مراحل بعدی حذف نمی‌شود.';
+  const supervisorNote=stage==='جوش تکمیل'
+    ? '\nرکوردهای «تحویل به ناظر» این قطعه در هر صورت حفظ می‌شوند.'
+    : '';
+  const message=`تأیید حذف؟\nثبت انتخاب‌شده (${selected.auto?'خودکار':'دستی'}): ${stage} | ${selected.date||'—'} | تعداد ${fa(selected.qty)}\nاین ثبت به‌همراه ${fa(laterCount)} رکورد در مراحل بعدیِ همین قطعه و همین پروژه حذف می‌شود:\n${laterSummary}${supervisorNote}\n\nرکوردهای مراحل قبلی و ثبت‌های دیگر همین مرحله حفظ می‌شوند.`;
+  if(!confirm(message))return;
+
+  // حذف فقط رکورد انتخاب‌شده و رکوردهای مراحل بعدیِ همین قطعه/پروژه؛ هیچ‌چیز بازسازی نمی‌شود.
+  db.records=db.records.filter(r=>{
+    if(r===selected)return false;
+    if(!belongsToPartProject(r))return true;
+    const rowStageIndex=STAGES.indexOf(r.stage);
+    if(selectedStageIndex<0||rowStageIndex<0)return true;
+    if(stage==='جوش تکمیل'&&r.stage==='تحویل به ناظر')return true;
+    return !(rowStageIndex>selectedStageIndex);
+  });
+  save();
+  makeReport();
+  renderShopfloor();
+  alert(`حذف انجام شد؛ ۱ ثبت انتخاب‌شده و ${fa(laterCount)} رکورد از مراحل بعدی حذف شدند. سایر سوابق حفظ شدند.`);
+}
+
+let partActiveIndex=-1;let selectedPartProjectId='';let selectedPartCodes=new Set();let partSearchQuery='';
+function comboOpen(){return !$('ePartMenu').classList.contains('hidden')}
+function closePartMenu(){$('ePartMenu').classList.add('hidden');$('ePart').setAttribute('aria-expanded','false');$('ePartToggle').setAttribute('aria-expanded','false');$('ePart').removeAttribute('aria-activedescendant');partActiveIndex=-1;document.querySelectorAll('.part-combo-option.active').forEach(x=>x.classList.remove('active'))}
+function selectedParts(){const pid=$('eProject').value;if(selectedPartProjectId!==pid){selectedPartProjectId=pid;selectedPartCodes.clear()}return partFor(pid).filter(p=>selectedPartCodes.has(p.code))}
+function updatePartSummary(){const parts=selectedParts();$('ePart').value=parts.length?parts.map(p=>p.code).join('، '):'';$('ePart').placeholder=parts.length?'انتخاب قطعات: '+fa(parts.length):'برای جست‌وجو تایپ کنید یا از فهرست انتخاب کنید'}
+function renderPartOptions(showAll=false){const q=showAll?'':partSearchQuery.trim().toLocaleLowerCase();const ps=partFor($('eProject').value);const matches=ps.filter(p=>!q||p.code.toLocaleLowerCase().includes(q)||String(p.desc||'').toLocaleLowerCase().includes(q)||String(p.type||'').toLocaleLowerCase().includes(q));const box=$('ePartOptions');box.innerHTML=matches.map((p,i)=>{const chosen=selectedPartCodes.has(p.code);return `<div class="part-combo-option${chosen?' selected':''}" role="option" id="ePartOption${i}" aria-selected="${chosen}" data-code="${esc(p.code)}" tabindex="-1"><input class="part-combo-check" type="checkbox" tabindex="-1" aria-hidden="true" ${chosen?'checked':''}><span class="part-combo-option-text"><span class="part-combo-code">${esc(p.code)}${p.desc?' · '+esc(p.desc):''}</span><span class="part-combo-meta">${esc(p.type||'بدون نوع')} · وزن ${fa(p.unit)} کیلوگرم${p.plannedQty?` · تعداد ${fa(p.plannedQty)}`:''}</span></span><span class="part-combo-mark" aria-hidden="true">${chosen?'✓':''}</span></div>`}).join('');$('ePartEmpty').classList.toggle('hidden',matches.length>0);box.classList.toggle('hidden',matches.length===0);box.querySelectorAll('.part-combo-option').forEach(row=>row.addEventListener('mousedown',e=>e.preventDefault()));box.querySelectorAll('.part-combo-option').forEach(row=>row.addEventListener('click',e=>{e.stopPropagation();selectPart(row.dataset.code)}));return matches}
+function openPartMenu(showAll=false){renderPartOptions(showAll);if(!$('ePartOptions').children.length){$('ePartEmpty').classList.remove('hidden');$('ePartMenu').classList.remove('hidden');$('ePart').setAttribute('aria-expanded','true');$('ePartToggle').setAttribute('aria-expanded','true');return} $('ePartMenu').classList.remove('hidden');$('ePart').setAttribute('aria-expanded','true');$('ePartToggle').setAttribute('aria-expanded','true')}
+function selectPart(code){const p=partFor($('eProject').value).find(x=>x.code.toLowerCase()===String(code).toLowerCase());if(!p)return;if(selectedPartProjectId!==$('eProject').value){selectedPartProjectId=$('eProject').value;selectedPartCodes.clear()}if(selectedPartCodes.has(p.code))selectedPartCodes.delete(p.code);else selectedPartCodes.add(p.code);partSearchQuery='';updatePartSummary();updatePartFields();if(comboOpen())openPartMenu(true)}
+function movePartActive(delta){const opts=[...$('ePartOptions').querySelectorAll('.part-combo-option')];if(!opts.length)return;partActiveIndex=(partActiveIndex+delta+opts.length)%opts.length;opts.forEach((x,i)=>x.classList.toggle('active',i===partActiveIndex));$('ePart').setAttribute('aria-activedescendant',opts[partActiveIndex].id);opts[partActiveIndex].scrollIntoView({block:'nearest'})}
+function updateParts(){selectedPartProjectId=$('eProject').value;selectedPartCodes.clear();partSearchQuery='';$('ePart').value='';closePartMenu();updatePartSummary();updatePartFields()}
+
+function updatePartFields(){
+  if(selectedPartCodes.size > 1){
+    $('eUnit').removeAttribute('required');
+    $('eUnit').placeholder = 'اختیاری (در صورت خالی بودن، وزن پیش‌فرض قطعات اعمال می‌شود)';
+  } else {
+    $('eUnit').setAttribute('required', 'required');
+    $('eUnit').placeholder = '';
+  }const parts=selectedParts();const p=parts.length===1?parts[0]:null;$('eType').value=p?.type||(parts.length?'چند نوع':'');$('eDesc').value=p?.desc||(parts.length>1?`${fa(parts.length)} قطعه انتخاب شده`: '');if(p){$('eUnit').value=p.unit;calc()}else{$('eUnit').value='';$('eTotal').value=''}renderEntryStageChecklist()}
+function calc(){$('eTotal').value=($('eUnit').value&&$('eQty').value)?(Number($('eUnit').value)*Number($('eQty').value)).toFixed(3):''}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderEntryStageChecklist(){
+  let box = $('entryStageChecklist');
+  if(!box) return;
+  if(selectedPartCodes.size > 1){
+    box.innerHTML = '<div style="padding:10px;color:#2c5282;background:#ebf8ff;border:1px solid #bee3f8;border-radius:6px;font-size:13px;text-align:center;">در حالت انتخاب چند قطعه، چک‌لیست مراحل نمایش داده نمی‌شود و مرحله مستقیماً از گزینهٔ «مرحله تولید» در بالا ثبت خواهد شد.</div>';
+    return;
+  }
+  const host=$('entryStageChecklist');
+  if(!host)return;
+  const parts=selectedParts();
+  const part=parts.length===1?parts[0]:null;
+  if(!part){host.innerHTML='<div class="empty">برای نمایش چک‌لیست، یک قطعه را انتخاب کنید.</div>';return;}
+  host.innerHTML='<div class="stage-checklist tablewrap"><table><thead><tr><th>انجام شد</th><th>مرحله</th><th>تعداد ثبت‌شده / کل</th><th>آخرین تاریخ</th><th>دستی / خودکار</th></tr></thead><tbody>'+STAGES.map((stage,index)=>{
+    const st=stageStats(part,stage);
+    return `<tr><td class="stage-check-cell"><input class="stage-check" type="checkbox" aria-label="ثبت یا حذف مرحله ${esc(stage)}" data-check-stage="${index}" ${Number(st.qty)>0?'checked':''}></td><td>${esc(stage)}</td><td>${fa(st.qty)} / ${fa(st.planned)}</td><td>${esc(st.last||'—')}</td><td>${fa(st.manualQty)} / ${fa(st.autoQty)}</td></tr>`;
+  }).join('')+'</tbody></table></div>';
+  host.querySelectorAll('[data-check-stage]').forEach(box=>box.addEventListener('change',()=>handleEntryStageCheck(part.id,STAGES[Number(box.dataset.checkStage)],box.checked)));
+}
+function handleEntryStageCheck(partId,stage,checked){
+  const part=db.parts.find(p=>p.id===partId);
+  if(!part)return;
+  const existing=db.records.filter(r=>r.partId===part.id&&r.stage===stage);
+  if(checked){
+    if(existing.length){renderEntryStageChecklist();return;}
+    const date=$('eDate').value,qty=Number($('eQty').value);
+    if(!validJ(date)){alert('برای ثبت مرحله، تاریخ شمسی را به شکل ۱۴۰۵/۰۹/۱۷ وارد کنید.');renderEntryStageChecklist();return;}
+    if(!Number.isInteger(qty)||qty<1){alert('تعداد باید عدد صحیح و بیشتر از صفر باشد.');renderEntryStageChecklist();return;}
+    const already=db.records.filter(r=>r.partId===part.id&&r.stage===stage).reduce((a,r)=>a+Number(r.qty||0),0);
+    if(part.plannedQty&&already+qty>part.plannedQty){alert('تعداد این مرحله از تعداد کل قطعات بیشتر می‌شود. باقی‌مانده: '+fa(part.plannedQty-already));renderEntryStageChecklist();return;}
+    try{
+      const autoCount=recordProgress(part,stage,qty,date,$('eNote').value.trim());
+      save();
+      if(autoCount)alert('مرحله ثبت شد؛ '+fa(autoCount)+' مرحله قبلی نیز طبق قواعد تکمیل خودکار تکمیل شد.');
+    }catch(err){alert(err.message||'ثبت مرحله انجام نشد.');renderEntryStageChecklist();}
+    return;
+  }
+  if(!existing.length){renderEntryStageChecklist();return;}
+  const stageIndex=STAGES.indexOf(stage);
+  const laterStages=STAGES.slice(stageIndex+1).filter(st=>!(stage==='جوش تکمیل'&&st==='تحویل به ناظر'));
+  const belongs=r=>r.partId===part.id&&(r.projectId==null||r.projectId===part.projectId);
+  const affected=db.records.filter(r=>belongs(r)&&(r.stage===stage||laterStages.includes(r.stage)));
+  const summary=STAGES.filter(st=>st===stage||laterStages.includes(st)).map(st=>{
+    const n=affected.filter(r=>r.stage===st).length;
+    return n?`• ${st}: ${fa(n)} رکورد`:'';
+  }).filter(Boolean).join('\n');
+  const supervisorNote=stage==='جوش تکمیل'?'\nرکوردهای «تحویل به ناظر» حفظ می‌شوند.':'';
+  if(!confirm(`تأیید حذف سوابق مرحله «${stage}»؟\n${summary}\n\nتمام ثبت‌های همین مرحله و مراحل بعدیِ همین قطعه و پروژه حذف می‌شوند؛ مراحل قبلی و قطعات دیگر حفظ خواهند شد.${supervisorNote}`)){
+    renderEntryStageChecklist();return;
+  }
+  db.records=db.records.filter(r=>{
+    if(!belongs(r))return true;
+    if(r.stage===stage)return false;
+    if(stage==='جوش تکمیل'&&r.stage==='تحویل به ناظر')return true;
+    return !laterStages.includes(r.stage);
+  });
+  save();
+  alert('سوابق مرحله و مراحل بعدی طبق تأیید حذف شد.');
+}
+
+function latestStageForPart(partId){
+  const reached=db.records.filter(r=>r.partId===partId&&Number(r.qty||0)>0);
+  if(!reached.length)return '—';
+  return reached.reduce((best,r)=>STAGES.indexOf(r.stage)>STAGES.indexOf(best)?r.stage:best,reached[0].stage);
+}
+function table(rows){
+  if(!rows.length)return'<div class="empty">هنوز اطلاعاتی ثبت نشده است.</div>';
+  const grouped=new Map();
+  rows.forEach(r=>{
+    if(!grouped.has(r.partId))grouped.set(r.partId,[]);
+    grouped.get(r.partId).push(r);
+  });
+  const summaries=[...grouped.entries()].map(([partId,partRows])=>{
+    const latestIndex=Math.max(...partRows.map(r=>STAGES.indexOf(r.stage)));
+    const latestStage=STAGES[latestIndex];
+    const latestRows=partRows.filter(r=>r.stage===latestStage);
+    const lastDate=latestRows.map(r=>r.date).filter(Boolean)
+      .sort((a,b)=>dateKey(a).localeCompare(dateKey(b))).at(-1)||'—';
+    const qty=latestRows.reduce((sum,r)=>sum+Number(r.qty||0),0);
+    const weight=latestRows.reduce((sum,r)=>sum+Number(r.total||0),0);
+    const types=new Set(latestRows.map(r=>r.auto?'خودکار':'دستی'));
+    const recordType=types.size>1?'ترکیبی':([...types][0]||'—');
+    const part=db.parts.find(p=>p.id===partId);
+    const first=latestRows[0];
+    return {partId,part,first,latestStage,lastDate,qty,weight,recordType};
+  }).sort((a,b)=>{
+    const normalizeDigits=s=>String(s||'').replace(/[۰-۹٠-٩]/g,ch=>String(ch.charCodeAt(0)>=0x06F0&&ch.charCodeAt(0)<=0x06F9?ch.charCodeAt(0)-0x06F0:ch.charCodeAt(0)-0x0660));
+    const description=normalizeDigits(a.part?.desc).localeCompare(normalizeDigits(b.part?.desc),'fa',{numeric:true});
+    if(description) return description;
+    const project=(projectName(a.part?.projectId)||'').localeCompare(projectName(b.part?.projectId),'fa');
+    return project || String(a.part?.code||'').localeCompare(String(b.part?.code||''),'fa');
+  });
+  return`<div class="tablewrap"><table><thead><tr>
+    <th>پروژه</th><th>کد قطعه</th><th>نوع</th><th>شرح قطعه</th><th>آخرین مرحله ثبت‌شده</th>
+    <th>آخرین تاریخ</th><th>تعداد در آخرین مرحله</th><th>وزن واحد</th>
+    <th>وزن آخرین مرحله (کیلوگرم)</th><th>نوع ثبت</th>
+  </tr></thead><tbody>${summaries.map(x=>`<tr>
+    <td>${esc(projectName(x.first?.projectId||x.part?.projectId))}</td>
+    <td>${esc(x.part?.code||'—')}</td><td>${esc(x.part?.type||'—')}</td><td>${esc(x.part?.desc||'—')}</td>
+    <td><span class="tag">${esc(x.latestStage)}</span></td><td>${esc(x.lastDate)}</td>
+    <td>${fa(x.qty)}</td><td>${fa(x.first?.unit??x.part?.unit??0)}</td>
+    <td>${fa(x.weight)}</td><td>${x.recordType}</td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+function filtered(ignoreStage=false){
+  let pr=$('fProject').value,st=$('fStage').value,from=$('fFrom').value,to=$('fTo').value;
+  let code=($('fCode')?.value||'').trim().toLowerCase();
+  return db.records.filter(r=>{
+    const part=db.parts.find(p=>p.id===r.partId);
+    return (!pr||r.projectId===pr)&&
+      (!code||String(part?.code||'').toLowerCase().includes(code))&&
+      (ignoreStage||!st||r.stage===st)&&
+      (!from||dateKey(r.date)>=dateKey(from))&&
+      (!to||dateKey(r.date)<=dateKey(to));
+  }).sort((a,b)=>dateKey(a.date).localeCompare(dateKey(b.date)));
+}
+function monthlyReportTable(rows){
+  if(!rows.length)return '<div class="empty">برای این فیلتر اطلاعاتی وجود ندارد.</div>';
+  const months=new Map();
+  rows.forEach(r=>{
+    const d=normDate(r.date).split('/');
+    if(d.length!==3)return;
+    const key=d[0]+'/'+d[1].padStart(2,'0');
+    if(!months.has(key))months.set(key,{qty:0,assemblyQty:0,assemblyWeight:0,finishQty:0,finishWeight:0,paintCleanWeight:0});
+    const m=months.get(key),qty=Number(r.qty||0),weight=Number(r.total||0);
+    m.qty+=qty;
+    if(r.stage==='مونتاژ'){m.assemblyQty+=qty;m.assemblyWeight+=weight}
+    if(r.stage==='جوش تکمیل'){m.finishQty+=qty;m.finishWeight+=weight}
+    if(r.stage==='تمیزکاری و رنگ'){m.paintCleanWeight+=weight}
+  });
+  return '<div class="tablewrap"><table><thead><tr><th>ماه</th><th>تعداد مونتاژ</th><th>وزن مونتاژ (کیلوگرم)</th><th>تعداد جوش تکمیل</th><th>وزن جوش تکمیل (کیلوگرم)</th><th>وزن تمیزکاری و رنگ (کیلوگرم)</th></tr></thead><tbody>'+
+    [...months.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([month,m])=>'<tr><td><b>'+esc(month)+'</b></td><td>'+fa(m.assemblyQty)+'</td><td>'+fa(m.assemblyWeight)+'</td><td>'+fa(m.finishQty)+'</td><td>'+fa(m.finishWeight)+'</td><td>'+fa(m.paintCleanWeight)+'</td></tr>').join('')+
+    '</tbody></table></div>';
+}
+function makeReport(){
+  let rows=filtered(),summaryRows=filtered(true);
+  $('reportTable').innerHTML=table(rows);
+  $('monthlyReportTable').innerHTML=monthlyReportTable(summaryRows);
+  const totals=stage=>summaryRows.filter(r=>r.stage===stage).reduce((a,r)=>({qty:a.qty+Number(r.qty||0),weight:a.weight+Number(r.total||0)}),{qty:0,weight:0});
+  const assembly=totals('مونتاژ'),finishWeld=totals('جوش تکمیل'),paintClean=totals('تمیزکاری و رنگ'),send=totals('ارسال');
+  $('rAssemblyQty').textContent=fa(assembly.qty);
+  $('rAssemblyWeight').textContent=fa(assembly.weight);
+  $('rFinishWeldQty').textContent=fa(finishWeld.qty);
+  $('rFinishWeldWeight').textContent=fa(finishWeld.weight);
+  $('rPaintCleanWeight').textContent=fa(paintClean.weight);
+  $('rSendQty').textContent=fa(send.qty);
+  $('rSendWeight').textContent=fa(send.weight);
+}
+function closeDashboardParts(){const panel=$('dashboardPartsPanel');panel.hidden=true;panel.classList.add('hidden');$('dashboardPartsContent').innerHTML=''}
+function toggleDashboardParts(){const panel=$('dashboardPartsPanel');if(!panel.hidden&&!panel.classList.contains('hidden'))closeDashboardParts();else renderDashboardParts()}
+function renderDashboardParts(){
+  const pid=$('dashboardProject').value,panel=$('dashboardPartsPanel'),host=$('dashboardPartsContent');
+  panel.hidden=false;panel.classList.remove('hidden');
+  if(!pid){$('dashboardPartsHeading').textContent='فهرست قطعات و پیشرفت';host.innerHTML='<div class="empty" role="alert">برای نمایش فهرست قطعات، ابتدا یک پروژه را از فهرست پروژه انتخاب کنید.</div>';return}
+  const project=db.projects.find(item=>item.id===pid),parts=partFor(pid);
+  $('dashboardPartsHeading').textContent=`فهرست قطعات و پیشرفت · ${esc(project?.name||'')}`;
+  if(!parts.length){host.innerHTML='<div class="empty">برای این پروژه قطعه‌ای ثبت نشده است.</div>';return}
+  host.innerHTML=`<div class="tablewrap"><table class="dashboard-part-progress"><thead><tr><th>کد قطعه</th><th>شرح قطعه</th>${STAGES.map(stage=>`<th>${esc(stage)}<br><small>تعداد / درصد</small></th>`).join('')}<th>پیشرفت وزنی کل</th></tr></thead><tbody>${parts.map(part=>{
+    const planned=Number(part.plannedQty||0);
+    const fractions=Object.fromEntries(STAGES.map(stage=>{const actual=db.records.filter(record=>record.partId===part.id&&record.stage===stage).reduce((sum,record)=>sum+Number(record.qty||0),0);return [stage,planned>0?Math.min(planned,Math.max(0,actual))/planned:0]}));
+    const weighted=DASHBOARD_CATEGORIES.reduce((sum,category)=>sum+category.weight*category.stages.reduce((stageSum,stage)=>stageSum+(fractions[stage]||0),0)/category.stages.length,0);
+    return `<tr><td><b>${esc(part.code)}</b></td><td>${esc(part.desc||'—')}</td>${STAGES.map(stage=>{const stat=stageStats(part,stage),pct=planned>0?fractions[stage]*100:0;return `<td>${planned>0?`${fa(Math.min(planned,Math.max(0,stat.qty)))} / ${fa(planned)}<br><span class="small">${fa(pct)}٪</span>`:'—'}</td>`}).join('')}<td class="part-total">${fa(weighted)}٪</td></tr>`
+  }).join('')}</tbody></table></div><p class="small">درصد هر مرحله بر پایهٔ تعداد برنامه‌ریزی‌شدهٔ قطعه و با سقف ۱۰۰٪ است. پیشرفت وزنی کل با وزن‌های داشبورد (۲۵٪ برشکاری و کونیک، ۱۵٪ مونتاژ، ۴۵٪ جوش طولی، و ۵٪ برای هر یک از تکمیل، جوش تکمیل و تمیزکاری و رنگ) محاسبه می‌شود؛ سهم برشکاری و کونیک میانگین دو مرحله است.</p>`;
+}
+$('dashboardContinue').addEventListener('click',toggleDashboardParts);
+$('dashboardProject').addEventListener('change',()=>{closeDashboardParts();renderDashboard()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='reports')makeReport();if(b.dataset.tab==='shopfloor')renderShopfloor()}));
+$('eProject').addEventListener('change',updateParts);$('ePart').addEventListener('input',()=>{partSearchQuery=$('ePart').value;partActiveIndex=-1;openPartMenu(false)});$('ePart').addEventListener('focus',()=>{if(!$('ePart').value)partSearchQuery='';openPartMenu(false)});$('ePartToggle').addEventListener('click',()=>comboOpen()?closePartMenu():openPartMenu(true));$('ePart').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();if(!comboOpen())openPartMenu(false);movePartActive(1)}else if(e.key==='ArrowUp'){e.preventDefault();if(!comboOpen())openPartMenu(false);movePartActive(-1)}else if((e.key==='Enter'||e.key===' ')&&comboOpen()){let active=$('ePartOptions').querySelector('.part-combo-option.active');if(active){e.preventDefault();selectPart(active.dataset.code)}}else if(e.key==='Escape'&&comboOpen()){e.preventDefault();closePartMenu()}});document.addEventListener('click',e=>{if(!$('ePartCombo').contains(e.target))closePartMenu()});$('eUnit').addEventListener('input',calc);$('eQty').addEventListener('input',calc);$('eDate').value=todayJ();$('entryForm').addEventListener('reset',()=>setTimeout(()=>{selectedPartProjectId=$('eProject').value;selectedPartCodes.clear();partSearchQuery='';closePartMenu();updatePartSummary();updatePartFields()},0));$('sfProject').addEventListener('change',renderShopfloor);$('sfSearch').addEventListener('input',renderShopfloor);$('sfDate').value=todayJ();$('sfForm').addEventListener('submit',e=>{e.preventDefault();let part=db.parts.find(p=>p.id===$('sfPart').value);if(!part)return alert('ابتدا قطعه را تعریف یا انتخاب کن.');let qty=Number($('sfQty').value),stage=$('sfStage').value,date=$('sfDate').value;if(!Number.isInteger(qty)||qty<1)return alert('تعداد باید عدد صحیح و بیشتر از صفر باشد.');if(!validJ(date))return alert('تاریخ شمسی را به شکل ۱۴۰۵/۰۹/۱۷ وارد کن.');let already=db.records.filter(r=>r.partId===part.id&&r.stage===stage).reduce((a,r)=>a+r.qty,0);if(part.plannedQty&&already+qty>part.plannedQty)return alert('تعداد ثبت‌شده از تعداد کل قطعه بیشتر می‌شود. باقی‌مانده این مرحله: '+(part.plannedQty-already));let autoCount=recordProgress(part,stage,qty,date,'ثبت از سالن تولید');$('sfQty').value=1;$('sfDate').value=todayJ();save();alert('پیشرفت مرحله ثبت شد.'+(autoCount?'\n'+autoCount+' مرحله قبلی نیز به‌صورت خودکار تکمیل شد. تاریخ ثبت خودکار برابر تاریخ این ثبت است.':''));});
+$('projectForm').addEventListener('submit',e=>{e.preventDefault();let name=$('pName').value.trim(),existing=db.projects.find(p=>p.name.toLowerCase()===name.toLowerCase()),data={name,code:$('pCode').value.trim(),address:$('pAddress').value.trim(),receiverPhone:$('pReceiverPhone').value.trim()};if(existing)Object.assign(existing,data);else db.projects.push({id:id(),...data});e.target.reset();save();alert(existing?'اطلاعات پروژه به‌روزرسانی شد.':'پروژه ثبت شد.')});
+$('partForm').addEventListener('submit',e=>{e.preventDefault();let projectId=$('aProject').value,code=$('aCode').value.trim();if(!projectId)return alert('ابتدا پروژه را انتخاب کنید.');if(Number($('aQty').value)<=0)return alert('تعداد کل باید بیشتر از صفر باشد.');if(db.parts.some(p=>p.projectId===projectId&&p.code.toLowerCase()===code.toLowerCase()))return alert('این کد قطعه در این پروژه قبلاً تعریف شده است.');db.parts.push({id:id(),projectId,code,type:$('aType').value,unit:Number($('aWeight').value),plannedQty:Number($('aQty').value),desc:$('aDesc').value.trim()});e.target.reset();save()});
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();const date=$('eDate').value;if(!validJ(date))return alert('تاریخ شمسی را به شکل ۱۴۰۵/۰۹/۱۷ وارد کنید.');const parts=selectedParts();if(!parts.length)return alert('حداقل یک قطعه را از فهرست انتخاب کنید؛ متن تایپ‌شده به‌تنهایی انتخاب محسوب نمی‌شود.');const qty=Number($('eQty').value),stage=$('eStage').value,unitValues=parts.map(p=>Number(p.unit));if(!Number.isInteger(qty)||qty<=0||unitValues.some(u=>!Number.isFinite(u)||u<0))return alert('تعداد باید عدد صحیح و بیشتر از صفر باشد و وزن قطعات معتبر باشد.');const over=parts.map(p=>{const already=db.records.filter(r=>r.partId===p.id&&r.stage===stage).reduce((a,r)=>a+Number(r.qty||0),0);return p.plannedQty&&already+qty>p.plannedQty?{part:p,remaining:p.plannedQty-already}:null}).filter(Boolean);if(over.length)return alert('ثبت انجام نشد؛ تعداد از ظرفیت مرحله برای قطعه(های) زیر بیشتر می‌شود:\n'+over.map(x=>x.part.code+' (باقی‌مانده: '+fa(x.remaining)+')').join('، '));const note=$('eNote').value.trim();let autoCount=0;for(const part of parts)autoCount+=recordProgress(part,stage,qty,date,note);$('eQty').value=1;$('eNote').value='';selectedPartCodes.clear();partSearchQuery='';updatePartSummary();save();alert('ثبت مرحله برای '+fa(parts.length)+' قطعه انجام شد.'+(autoCount?'\n'+fa(autoCount)+' مرحله قبلی در مجموع به‌صورت خودکار تکمیل شد. تاریخ ثبت خودکار برابر تاریخ ثبت است.':''));});
+$('filterBtn').onclick=makeReport;$('clearFilter').onclick=()=>{$('fProject').value='';$('fStage').value='';$('fCode').value='';$('fFrom').value='';$('fTo').value='';makeReport()};
+$('csvBtn').onclick=()=>{let rows=filtered(),head=['تاریخ شمسی','نام پروژه','کد قطعه','نوع قطعه','مرحله تولید','تعداد','وزن هر قطعه (کیلوگرم)','وزن کل (کیلوگرم)','توضیحات'];let data=rows.map(r=>{let p=db.parts.find(x=>x.id===r.partId);return[r.date,projectName(r.projectId),p?.code||'',p?.type||'',r.stage,r.qty,r.unit,r.total,r.note||'']});let csv='\ufeff'+[head,...data].map(a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'گزارش-تولید.csv')};
+function download(blob,name){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('backupBtn').onclick=()=>download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'پشتیبان-تولید.json');$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.projects)||!Array.isArray(x.parts)||!Array.isArray(x.records))throw Error();if(confirm('اطلاعات فعلی با اطلاعات فایل جایگزین شود؟')){db=x;save();alert('بازیابی انجام شد.')}}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};$('deleteAll').onclick=()=>{if(confirm('همه پروژه‌ها، قطعات و سوابق حذف شوند؟')){db={projects:[],parts:[],records:[]};save()}};
+
+function latinDigits(v){return String(v??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
+function excelDateToJalali(v){if(typeof v==='number'&&v>20000&&v<80000){let d=new Date(Date.UTC(1899,11,30)+v*86400000);return g2j(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()).map(x=>String(x).padStart(2,'0')).join('/')}return normDate(v)}
+function parseCSV(text){let rows=[],row=[],cell='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){cell+='"';i++}else q=!q}else if((c===','||c===';')&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>String(x).trim()!==''))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(x=>String(x).trim()!==''))rows.push(row);return rows}
+function importMasterRowsToDB(rows){if(!rows||rows.length<2)return{added:0,errors:[]};let h=rows[0].map(x=>String(x??'').trim().replace(/\s+/g,' '));let find=(...names)=>h.findIndex(x=>names.includes(x));let ix={project:find('نام پروژه','پروژه'),code:find('کد قطعه','کد'),type:find('نوع قطعه','نوع'),unit:find('وزن واحد (kg)','وزن هر قطعه (کیلوگرم)','وزن واحد','وزن هر قطعه'),qty:find('تعداد کل قطعه','تعداد کل','تعداد برنامه'),desc:find('شرح قطعه','شرح','توضیحات قطعه','توضیحات')};let added=0,errors=[];for(let n=1;n<rows.length;n++){let a=rows[n]||[],g=k=>ix[k]>=0?String(a[ix[k]]??'').trim():'',project=g('project'),code=g('code'),type=g('type'),unitText=latinDigits(g('unit')).replace(/,/g,''),qtyText=latinDigits(g('qty')).replace(/,/g,''),unit=unitText===''?NaN:Number(unitText),qty=qtyText===''?0:Number(qtyText),desc=g('desc');if(!project&&!code)continue;if(!project||!code||!type||!Number.isFinite(unit)||unit<0||!Number.isInteger(qty)||qty<0){errors.push('فهرست قطعات، ردیف '+(n+1)+': اطلاعات اصلی (پروژه، کد، نوع و وزن واحد) ناقص یا نامعتبر');continue}let pr=db.projects.find(x=>x.name.trim().toLowerCase()===project.toLowerCase());if(!pr){pr={id:id(),name:project,code:''};db.projects.push(pr)}let part=db.parts.find(x=>x.projectId===pr.id&&x.code.trim().toLowerCase()===code.toLowerCase());if(part){if(part.type!==type||Math.abs(Number(part.unit)-unit)>.001){errors.push('فهرست قطعات، ردیف '+(n+1)+': کد '+code+' با مشخصات قبلی مغایرت دارد');continue}if(qty>0)part.plannedQty=qty;if(desc)part.desc=desc}else{db.parts.push({id:id(),projectId:pr.id,code,type,unit,plannedQty:qty,desc});added++}}return{added,errors}}
+function importRowsToDB(rows){if(!rows||rows.length<1)throw Error('فایل خالی است یا ردیف اطلاعات ندارد.');if(rows.length<2)return{added:0,skipped:0,errors:[],newProjects:0,newParts:0};let headers=rows[0].map(x=>String(x??'').trim().replace(/\s+/g,' '));let find=(...names)=>headers.findIndex(h=>names.includes(h));let ix={project:find('نام پروژه','پروژه'),code:find('کد قطعه','کد'),type:find('نوع قطعه','نوع'),stage:find('مرحله تولید','مرحله'),unit:find('وزن واحد (kg)','وزن هر قطعه (کیلوگرم)','وزن واحد','وزن هر قطعه'),qty:find('تعداد','تعداد این مرحله'),date:find('تاریخ شمسی','تاریخ'),total:find('وزن کل (kg)','وزن کل (کیلوگرم)','وزن کل'),planned:find('تعداد کل قطعه','تعداد کل','تعداد برنامه'),desc:find('شرح قطعه','شرح','توضیحات قطعه','توضیحات')};let added=0,skipped=0,errors=[],newProjects=0,newParts=0;
+for(let n=1;n<rows.length;n++){let a=rows[n]||[],get=k=>ix[k]>=0?String(a[ix[k]]??'').trim():'',project=get('project'),code=get('code'),type=get('type'),stage=get('stage'),unitText=latinDigits(get('unit')).replace(/,/g,''),qtyText=latinDigits(get('qty')).replace(/,/g,''),unit=unitText===''?NaN:Number(unitText),qty=qtyText===''?NaN:Number(qtyText),date=ix.date>=0?excelDateToJalali(a[ix.date]):'';
+if(!project&&!code&&!stage){skipped++;continue}
+if(!project||!code||!type||!stage||!Number.isFinite(unit)||unit<0||!Number.isInteger(qty)||qty<=0){errors.push('ردیف '+(n+1)+': اطلاعات اصلی (پروژه، کد، نوع، مرحله، وزن و تعداد) ناقص یا نامعتبر');continue}
+let pr=db.projects.find(x=>x.name.trim().toLowerCase()===project.toLowerCase());if(!pr){pr={id:id(),name:project,code:''};db.projects.push(pr);newProjects++}
+let plannedText=ix.planned>=0?latinDigits(String(a[ix.planned]??'').trim()).replace(/,/g,''):'',planned=plannedText===''?0:Number(plannedText),desc=get('desc');let part=db.parts.find(x=>x.projectId===pr.id&&x.code.trim().toLowerCase()===code.toLowerCase());if(part){if(desc&&!part.desc)part.desc=desc;if(planned>0&&!part.plannedQty)part.plannedQty=planned;if(part.type!==type||Math.abs(Number(part.unit)-unit)>0.001){errors.push('ردیف '+(n+1)+': نوع یا وزن واحد کد '+code+' با اطلاعات قبلی متفاوت است');continue}}
+else{part={id:id(),projectId:pr.id,code,type,unit,plannedQty:Number.isFinite(planned)&&planned>0?planned:0,desc};db.parts.push(part);newParts++}
+let allowed=['برشکاری','کونیک','مونتاژ','جوش طولی','تکمیل','جوش تکمیل','تمیزکاری و رنگ','تحویل به ناظر','ارسال'];if(!allowed.includes(stage)){errors.push('ردیف '+(n+1)+': مرحله تولید نامعتبر است');continue}
+if(!validJ(date)){errors.push('ردیف '+(n+1)+': تاریخ شمسی مفقود یا نامعتبر است؛ رکورد تولید وارد نشد');continue}let total=unit*qty;if(ix.total>=0&&String(a[ix.total]??'').trim()!==''){let stated=Number(latinDigits(a[ix.total]).replace(/,/g,''));if(Number.isFinite(stated)&&Math.abs(stated-total)>Math.max(.02,total*.0001)){errors.push('ردیف '+(n+1)+': وزن کل با وزن واحد × تعداد همخوانی ندارد؛ مقدار محاسبه‌شده ثبت شد')}}
+db.records.push({id:id(),projectId:pr.id,partId:part.id,stage,qty,unit,total,date,note:'ورود از Excel',created:Date.now()+n});added++}
+save();return{added,skipped,errors,newProjects,newParts}}
+$('importBtn').addEventListener('click',async()=>{let f=$('excelFile').files[0],status=$('importStatus'),masterRows=null,rows=null;status.textContent='';if(!f){status.textContent='ابتدا یک فایل انتخاب کن.';return}try{if(/\.csv$/i.test(f.name)){rows=parseCSV(await f.text());if(rows.length&&rows[0][0])rows[0][0]=rows[0][0].replace(/^\ufeff/,'')}else{if(!window.XLSX)throw Error('ماژول خواندن XLSX بارگذاری نشده است. اینترنت را وصل کن یا فایل را از Excel با فرمت CSV UTF-8 ذخیره کن.');let buf=await f.arrayBuffer(),book=XLSX.read(buf,{type:'array',cellDates:false}),firstName=book.SheetNames[0],productionName=book.SheetNames.find(n=>String(n).trim()==='ثبت تولید'),masterName=book.SheetNames.find(n=>String(n).trim()==='فهرست قطعات'),prodSheet=productionName||firstName;let toRows=name=>name?XLSX.utils.sheet_to_json(book.Sheets[name],{header:1,defval:'',raw:true}):null;rows=toRows(prodSheet);if(masterName)masterRows=toRows(masterName);else if(firstName&&firstName!==prodSheet)masterRows=toRows(firstName)}let master={added:0,errors:[]};if(masterRows)master=importMasterRowsToDB(masterRows);let importedProjectName='';if(rows&&rows.length>1){let hh=rows[0].map(x=>String(x??'').trim().replace(/\s+/g,' ')),pi=hh.findIndex(x=>['نام پروژه','پروژه'].includes(x));if(pi>=0)for(let ri=1;ri<rows.length;ri++){let nm=String(rows[ri]?.[pi]??'').trim();if(nm){importedProjectName=nm;break}}}if(!importedProjectName&&masterRows&&masterRows.length>1){let mh=masterRows[0].map(x=>String(x??'').trim().replace(/\s+/g,' ')),mi=mh.findIndex(x=>['نام پروژه','پروژه'].includes(x));if(mi>=0)for(let ri=1;ri<masterRows.length;ri++){let nm=String(masterRows[ri]?.[mi]??'').trim();if(nm){importedProjectName=nm;break}}}let result=rows&&rows.length?importRowsToDB(rows):{added:0,skipped:0,errors:[],newProjects:0,newParts:0};result.errors=[...master.errors,...result.errors];save();let target=db.projects.find(x=>x.name.trim().toLowerCase()===importedProjectName.toLowerCase());if(target)$('eProject').value=target.id;else if(db.projects.length&&!$('eProject').value)$('eProject').value=db.projects[0].id;updateParts();document.querySelector('.tabs button[data-tab="entry"]')?.click();save();// Packing list module
+if(!db.packings)db.packings=[];let pkItems=[],pkSelectedProject='';const pkEsc=x=>esc(String(x??''));
+function pkProjectFill(){let sf=$('sfProject'),current=$('pkProject').value;let selected=db.projects.some(x=>x.id===pkSelectedProject)?pkSelectedProject:(db.projects.some(x=>x.id===current)?current:(db.projects.some(x=>x.id===sf?.value)?sf.value:(db.projects[0]?.id||'')));fillSelect($('pkProject'),db.projects.map(x=>({id:x.id,name:x.name})),'انتخاب پروژه');$('pkProject').value=selected;pkSelectedProject=selected;$('partOptions').innerHTML=db.parts.filter(p=>p.projectId===selected).map(p=>`<option value="${pkEsc(p.code)}">${pkEsc(p.type||'')}</option>`).join('')}
+function pkTotals(){let q=pkItems.reduce((a,x)=>a+Number(x.qty||0),0),w=pkItems.reduce((a,x)=>a+Number(x.unit||0)*Number(x.qty||0),0);$('pkTotalQty').textContent=fa(q);$('pkTotalWeight').textContent=fa(w);$('pkItems').innerHTML=pkItems.length?`<div class="tablewrap"><table><thead><tr><th>کد</th><th>شرح</th><th>وزن واحد</th><th>تعداد</th><th>وزن کل</th><th></th></tr></thead><tbody>${pkItems.map((x,i)=>`<tr><td>${pkEsc(x.code)}</td><td>${pkEsc(x.desc)}</td><td>${fa(x.unit)}</td><td>${fa(x.qty)}</td><td>${fa(x.unit*x.qty)}</td><td><button type="button" class="btn danger" data-pkremove="${i}">حذف</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">قلمی افزوده نشده است.</div>'}
+function pkArchive(){let q=$('pkSearch').value.toLowerCase();let a=db.packings.filter(p=>[p.no,p.driver,p.date,...(p.items||[]).map(x=>x.code)].join(' ').toLowerCase().includes(q));$('pkArchive').innerHTML=a.length?`<div class="tablewrap"><table><thead><tr><th>شماره</th><th>تاریخ</th><th>پروژه</th><th>راننده</th><th>اقلام</th><th>عملیات</th></tr></thead><tbody>${a.map(p=>`<tr><td>${pkEsc(p.no)}</td><td>${pkEsc(p.date)}</td><td>${pkEsc(p.projectName)}</td><td>${pkEsc(p.driver)}</td><td>${(p.items||[]).map(x=>pkEsc(x.code)).join('، ')}</td><td><button class="btn secondary" data-pkedit="${pkEsc(p.id)}">ویرایش</button> <button class="btn secondary" data-pkprint="${pkEsc(p.id)}">چاپ مجدد</button> <button class="btn secondary" data-pkexcel="${pkEsc(p.id)}">دریافت Excel</button> <button class="btn danger" data-pkdelete="${pkEsc(p.id)}">حذف</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">پکینگی در آرشیو نیست.</div>'}
+function pkNextNo(){let max=0;for(const p of (db.packings||[])){const m=String(p.no||'').match(/(\d+)\s*$/);if(m)max=Math.max(max,Number(m[1])||0)}return String(max+1).padStart(3,'0')}
+function pkClear(){let selected=$('pkProject').value||pkSelectedProject;$('packingForm').reset();$('pkId').value='';$('pkNo').value=pkNextNo();$('pkDate').value=todayJ();$('pkProject').value=selected;pkItems=[];pkTotals();$('pkProject').dispatchEvent(new Event('change'))}
+$('pkProject').addEventListener('change',()=>{pkSelectedProject=$('pkProject').value;let p=db.projects.find(x=>x.id===pkSelectedProject);$('pkProjectName').value=p?.name||'';$('pkAddress').value=p?.address||'';$('pkReceiverPhone').value=p?.receiverPhone||'';$('partOptions').innerHTML=db.parts.filter(x=>x.projectId===pkSelectedProject).map(x=>`<option value="${pkEsc(x.code)}">${pkEsc(x.desc||x.type||'')}</option>`).join('')});$('pkCode').addEventListener('input',()=>{let p=db.parts.find(x=>x.projectId===$('pkProject').value&&x.code===$('pkCode').value);if(p){$('pkDesc').value=p.type||'';$('pkUnit').value=p.unit||''}});
+$('pkAdd').addEventListener('click',()=>{let code=$('pkCode').value.trim(),qty=Number($('pkQty').value),unit=Number($('pkUnit').value);if(!code||!(qty>0)||!(unit>=0))return alert('کد، وزن معتبر و تعداد را وارد کنید.');pkItems.push({code,desc:$('pkDesc').value.trim(),unit,qty});$('pkCode').value=$('pkDesc').value=$('pkUnit').value='';pkTotals()});$('pkItems').addEventListener('click',e=>{let i=e.target.dataset.pkremove;if(i!==undefined){pkItems.splice(+i,1);pkTotals()}});
+function pkRead(){return {id:$('pkId').value||id(),no:$('pkNo').value.trim()||pkNextNo(),projectId:$('pkProject').value,projectName:$('pkProjectName').value.trim(),address:$('pkAddress').value.trim(),driver:$('pkDriver').value.trim(),vehicle:$('pkVehicle').value.trim(),date:$('pkDate').value.trim()||todayJ(),plate:$('pkPlate').value.trim(),driverPhone:$('pkDriverPhone').value.trim(),receiverPhone:$('pkReceiverPhone').value.trim(),release:$('pkRelease').value.trim(),items:pkItems.map(x=>({...x}))}}
+function pkExcel(p){
+ if(typeof XLSX==='undefined')return alert('کتابخانه ساخت فایل Excel در دسترس نیست؛ اتصال اینترنت را بررسی کنید.');
+ const items=Array.isArray(p.items)?p.items:(Array.isArray(p.parts)?p.parts:(Array.isArray(p.lines)?p.lines:[]));
+ const wb=XLSX.utils.book_new();
+ const info=[['مشخصات پکینگ'],['شماره پکینگ',p.no||''],['تاریخ',p.date||''],['نام پروژه',p.projectName||''],['آدرس گیرنده',p.address||''],['تلفن گیرنده',p.receiverPhone||''],['راننده',p.driver||''],['تلفن راننده',p.driverPhone||''],['وسیله نقلیه',p.vehicle||''],['پلاک',p.plate||''],['رلیز نوت',p.release||''],[],['اقلام پکینگ'],['ردیف','کد قطعه','شرح قطعه','وزن واحد (کیلوگرم)','تعداد','وزن کل (کیلوگرم)']];
+ let totalQty=0,totalWeight=0;
+ items.forEach((x,i)=>{const unit=Number(x.unit??x.unitWeight??x.weight)||0,qty=Number(x.qty??x.quantity)||0;totalQty+=qty;totalWeight+=unit*qty;info.push([i+1,x.code||x.partCode||'',x.desc||x.description||x.type||'',unit,qty,unit*qty])});
+ info.push(['','','جمع کل','',totalQty,totalWeight]);
+ const ws1=XLSX.utils.aoa_to_sheet(info);ws1['!cols']=[{wch:12},{wch:24},{wch:30},{wch:24},{wch:12},{wch:24}];XLSX.utils.book_append_sheet(wb,ws1,'پکینگ');
+ const rows=[['ردیف','کد قطعه','شرح قطعه','وزن واحد (کیلوگرم)','تعداد','وزن کل (کیلوگرم)']];
+ items.forEach((x,i)=>{const unit=Number(x.unit??x.unitWeight??x.weight)||0,qty=Number(x.qty??x.quantity)||0;rows.push([i+1,x.code||x.partCode||'',x.desc||x.description||x.type||'',unit,qty,unit*qty])});
+ rows.push(['','','جمع کل','',totalQty,totalWeight]);
+ const ws2=XLSX.utils.aoa_to_sheet(rows);ws2['!cols']=[{wch:8},{wch:22},{wch:30},{wch:22},{wch:12},{wch:22}];XLSX.utils.book_append_sheet(wb,ws2,'اقلام پکینگ');
+ const safe=String(p.projectName||'پروژه').replace(/[\\/:*?"<>|]/g,'_').slice(0,40);
+ XLSX.writeFile(wb,`Packing_${p.no||'000'}_${safe}.xlsx`);
+}
+function pkExcelTemplate(projectId){
+ if(typeof XLSX==='undefined')return alert('کتابخانه ساخت فایل Excel در دسترس نیست؛ اتصال اینترنت را بررسی کنید.');
+ const proj=db.projects.find(x=>x.id===projectId)||{};
+ const wb=XLSX.utils.book_new();
+ const info=[['فرم ورود اطلاعات پکینگ'],[''],['مشخصات پکینگ'],['نام پروژه',proj.name||''],['آدرس گیرنده',proj.address||''],['تلفن گیرنده',proj.receiverPhone||''],['تاریخ (شمسی)',todayJ()],['راننده',''],['تلفن راننده',''],['وسیله نقلیه (ماشین)',''],['پلاک',''],['رلیز نوت',''],[''],['هدایت‌ها: در ستون‌های زیر کد، شرح، وزن واحد و تعداد را وارد کنید.'],[''],['اقلام پکینگ'],['کد قطعه','شرح قطعه','وزن واحد (کیلوگرم)','تعداد','وزن کل (کیلوگرم)','نکات']];
+ const parts=db.parts.filter(x=>x.projectId===projectId);
+ parts.slice(0,30).forEach((x,i)=>{info.push([x.code||'',x.desc||'',Number(x.unit)||0,'','',''])});
+ const ws1=XLSX.utils.aoa_to_sheet(info);
+ ws1['!cols']=[{wch:18},{wch:35},{wch:20},{wch:15},{wch:20},{wch:30}];
+ XLSX.utils.book_append_sheet(wb,ws1,'فرم پکینگ');
+ const safe=String(proj.name||'پروژه').replace(/[\/:*?"<>|]/g,'_').slice(0,40);
+ XLSX.writeFile(wb,`PK_Template_${safe}.xlsx`);
+}
+function pkImportExcel(file){
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=e=>{
+  try{
+   const data=new Uint8Array(e.target.result);
+   const wb=XLSX.read(data,{type:'array'});
+   const ws=wb.Sheets[wb.SheetNames[0]];
+   const json=XLSX.utils.sheet_to_json(ws,{header:1});
+   
+   let rowIdx=0;
+   for(const row of json){
+    if(row[0]==='کد قطعه')break;
+    if(row[0]==='نام پروژه'&&row[1])$('pkProjectName').value=row[1];
+    if(row[0]==='آدرس گیرنده'&&row[1])$('pkAddress').value=row[1];
+    if(row[0]==='تلفن گیرنده'&&row[1])$('pkReceiverPhone').value=row[1];
+    if(row[0]==='تاریخ (شمسی)'&&row[1])$('pkDate').value=row[1];
+    if(row[0]==='راننده'&&row[1])$('pkDriver').value=row[1];
+    if(row[0]==='تلفن راننده'&&row[1])$('pkDriverPhone').value=row[1];
+    if(row[0]==='وسیله نقلیه (ماشین)'&&row[1])$('pkVehicle').value=row[1];
+    if(row[0]==='پلاک'&&row[1])$('pkPlate').value=row[1];
+    if(row[0]==='رلیز نوت'&&row[1])$('pkRelease').value=row[1];
+   }
+   
+   rowIdx=json.findIndex(r=>r[0]==='کد قطعه');
+   if(rowIdx<0)return alert('فرمت فایل نامعتبر است');
+   
+   pkClear();
+   for(let i=rowIdx+1;i<json.length;i++){
+    const row=json[i];
+    if(!row[0])continue;
+    pkItems.push({code:row[0]||'',desc:row[1]||'',unit:Number(row[2])||0,qty:Number(row[3])||1});
+   }
+   pkShowItems();
+   alert('✓ اطلاعات بارگذاری شد');
+  }catch(err){
+   alert('خطا در خواندن فایل: '+err.message);
+  }
+ };
+ reader.readAsArrayBuffer(file);
+}
+$('packingForm').addEventListener('submit',e=>{e.preventDefault();if(!pkItems.length)return alert('حداقل یک قلم اضافه کنید.');let p=pkRead(),i=db.packings.findIndex(x=>x.id===p.id);if(i<0)db.packings.push(p);else db.packings[i]=p;save();pkArchive();pkExcel(p);
+// ثبت خودکار مرحله ارسال برای اقلام پکینگ
+let autoSendCount=0,autoSendErrors=[];
+for(const item of p.items||[]){
+  const part=db.parts.find(pt=>pt.projectId===p.projectId&&pt.code.trim().toLowerCase()===item.code.trim().toLowerCase());
+  if(!part){autoSendErrors.push('کد '+item.code+' در فهرست قطعات پیدا نشد');continue;}
+  const sendQty=Number(item.qty||0);
+  if(sendQty<=0)continue;
+  db.records.push({id:id(),projectId:part.projectId,partId:part.id,stage:'ارسال',qty:sendQty,unit:Number(part.unit),total:sendQty*Number(part.unit),date:p.date||todayJ(),note:'ثبت خودکار از پکینگ '+p.no,auto:true,autoFrom:'پکینگ',created:Date.now()+autoSendCount});
+  autoSendCount++;
+}
+if(autoSendCount>0){save();makeReport();renderShopfloor();}
+alert('پکینگ در برنامه ذخیره شد و فایل Excel آن نیز آماده دانلود است.'+(autoSendCount>0?'\n\n✓ '+fa(autoSendCount)+' رکورد «ارسال» به صورت خودکار ثبت شد.':'')+(autoSendErrors.length?'\n\n⚠️ خطاها:\n'+autoSendErrors.join('\n'):''))});
+function pkPrint(p=pkRead()){let rows=(p.items||[]).map((x,i)=>`<tr><td>${i+1}</td><td>${pkEsc(x.code)}</td><td>${pkEsc(x.desc)}</td><td>${fa(x.unit)}</td><td>${fa(x.qty)}</td><td>${fa(x.unit*x.qty)}</td></tr>`).join(''),qty=(p.items||[]).reduce((a,x)=>a+Number(x.qty),0),weight=(p.items||[]).reduce((a,x)=>a+x.unit*x.qty,0),w=window.open('','_blank');if(!w)return alert('اجازه بازشدن پنجره چاپ را بدهید.');w.document.write(`<html lang="fa" dir="rtl"><meta charset="utf-8"><title>پکینگ ${pkEsc(p.no)}</title><style>body{font:14px Tahoma;margin:28px;color:#222}h1{text-align:center}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #555;padding:8px;text-align:right}.info{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sign{display:flex;justify-content:space-around;margin-top:70px}@media print{button{display:none}}</style><h1>پکینگ لیست</h1><div class="info"><div>شماره پکینگ: ${pkEsc(p.no)}</div><div>تاریخ: ${pkEsc(p.date)}</div><div>پروژه: ${pkEsc(p.projectName)}</div><div>آدرس: ${pkEsc(p.address)}</div><div>راننده: ${pkEsc(p.driver)}</div><div>وسیله: ${pkEsc(p.vehicle)}</div><div>پلاک: ${pkEsc(p.plate)}</div><div>تلفن راننده: ${pkEsc(p.driverPhone)}</div><div>تلفن گیرنده: ${pkEsc(p.receiverPhone)}</div><div>رلیز نوت: ${pkEsc(p.release)}</div></div><table><thead><tr><th>ردیف</th><th>کد قطعه</th><th>شرح قطعه</th><th>وزن واحد</th><th>تعداد</th><th>وزن کل</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th colspan="4">جمع</th><th>${fa(qty)}</th><th>${fa(weight)}</th></tr></tfoot></table><div class="sign"><div>تحویل‌دهنده: ................</div><div>راننده: ................</div><div>تحویل‌گیرنده: ................</div></div><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()}
+$('pkPrint').addEventListener('click',()=>pkPrint());$('pkTemplate').addEventListener('click',()=>{const pid=$('pkProject').value;if(!pid)return alert('ابتدا پروژه را انتخاب کنید');pkExcelTemplate(pid)});$('pkNew').addEventListener('click',pkClear);$('pkSearch').addEventListener('input',pkArchive);$('pkImport').addEventListener('click',()=>$('pkFile').click());$('pkFile').addEventListener('change',e=>pkImportExcel(e.target.files[0]));
+$('pkArchive').addEventListener('click',e=>{let el=e.target,p=db.packings.find(x=>x.id===el.dataset.pkedit||x.id===el.dataset.pkprint||x.id===el.dataset.pkexcel||x.id===el.dataset.pkdelete);if(!p)return;if(el.dataset.pkexcel){pkExcel(p)}else if(el.dataset.pkdelete){if(confirm('این پکینگ حذف شود؟')){db.packings=db.packings.filter(x=>x.id!==p.id);save();pkArchive()}}else if(el.dataset.pkprint)pkPrint(p);else{ $('pkId').value=p.id;$('pkNo').value=p.no;$('pkProject').value=p.projectId||'';$('pkProjectName').value=p.projectName;$('pkAddress').value=p.address;$('pkDriver').value=p.driver;$('pkVehicle').value=p.vehicle;$('pkDate').value=p.date;$('pkPlate').value=p.plate;$('pkDriverPhone').value=p.driverPhone;$('pkReceiverPhone').value=p.receiverPhone;$('pkRelease').value=p.release;pkItems=p.items||[];pkTotals();document.querySelector('[data-tab="packing"]').click()}});
+const oldRender=render;render=function(){oldRender();pkProjectFill();pkArchive()};$('pkDate').value=todayJ();$('pkNo').value=pkNextNo();
+
+render();$('pkProject').dispatchEvent(new Event('change'));status.innerHTML='<b>ورود انجام شد.</b><br>رکوردهای مراحل واردشده: '+fa(result.added)+'<br>قطعات جدید از فهرست: '+fa(master.added)+'<br>پروژه‌های جدید: '+fa(result.newProjects)+'<br>قطعات جدید از سوابق مراحل: '+fa(result.newParts)+'<br>ردیف‌های خالی: '+fa(result.skipped)+(result.errors.length?'<br><span style="color:#a83232">موارد نیازمند بررسی:<br>'+result.errors.slice(0,12).map(esc).join('<br>')+(result.errors.length>12?'<br>... و '+(result.errors.length-12)+' مورد دیگر':'')+'</span>':'');$('excelFile').value='';alert('فرایند ورود فایل تمام شد. '+result.added+' رکورد مرحله وارد شد.')}catch(err){status.textContent='خطا: '+err.message}});
+
+render();
+
+</script>
+</body>
+</html>
